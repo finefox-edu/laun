@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>우리 반 네컷 - 3학년 3반 배움 놀이터</title>
+  <title>우리 반 계절 네컷 - 3학년 우리 반 배움 놀이터</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -331,9 +331,28 @@
 
           <!-- 실시간 AR 소품 오버레이 (C-4) -->
           <div class="space-y-2">
-            <div class="text-xs font-black text-slate-500">🎀 촬영 중 AR 소품 (얼굴을 맞춰 찍어 보세요!)</div>
-            <div id="ar-prop-grid" class="grid grid-cols-3 gap-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="text-xs font-black text-slate-500">🎀 촬영 중 AR 소품 (21종)</div>
+              <div id="ar-cat-tabs" class="flex items-center gap-1">
+                <button type="button" data-ar-cat="all" class="ar-cat-btn px-2 py-0.5 rounded-lg text-[11px] font-black bg-amber-400 text-white">전체</button>
+                <button type="button" data-ar-cat="band" class="ar-cat-btn px-2 py-0.5 rounded-lg text-[11px] font-black bg-slate-100 text-slate-600">머리띠·핀</button>
+                <button type="button" data-ar-cat="glasses" class="ar-cat-btn px-2 py-0.5 rounded-lg text-[11px] font-black bg-slate-100 text-slate-600">안경</button>
+                <button type="button" data-ar-cat="hat" class="ar-cat-btn px-2 py-0.5 rounded-lg text-[11px] font-black bg-slate-100 text-slate-600">모자·코스튬</button>
+              </div>
+            </div>
+            <div id="ar-prop-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-52 overflow-y-auto pr-1">
               <!-- JS 렌더링 -->
+            </div>
+            <!-- 소품 위치·크기 미세 조절 바 -->
+            <div id="ar-adjust-bar" class="hidden bg-sky-50 border border-sky-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-1 text-[11px] font-black text-sky-900">
+              <span>맞추기</span>
+              <div class="flex items-center gap-1">
+                <button id="btn-ar-up" type="button" class="px-2 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">⬆</button>
+                <button id="btn-ar-down" type="button" class="px-2 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">⬇</button>
+                <button id="btn-ar-small" type="button" class="px-2 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">➖</button>
+                <button id="btn-ar-big" type="button" class="px-2 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">➕</button>
+                <button id="btn-ar-reset" type="button" class="px-2 py-1 rounded-lg bg-white border border-sky-200 hover:bg-sky-100">원래대로</button>
+              </div>
             </div>
           </div>
 
@@ -747,6 +766,7 @@
        3. 데이터 정의 (포즈 미션, AR 소품, 6종 프레임, 6종 필터, 스티커, 펜)
        ========================================================= */
     const POSE_MISSIONS = [
+      // 기존 기본 포즈 10종
       '씩씩하게 양손 브이! ✌️',
       '사랑스러운 볼하트! 🫶',
       '우와! 깜짝 놀란 표정 😮',
@@ -756,16 +776,50 @@
       '머리 위로 큰 하트! 🙆',
       '장난꾸러기 메롱 표정 😜',
       '지혜 부엉이처럼 반짝 눈빛 🦉',
-      '친구와 어깨동무 하이파이브! 🙌'
+      '친구와 어깨동무 하이파이브! 🙌',
+      // 참고 가이드 기반 신규 포즈 14종 (중복 제외 · 생생한 형용사 버전)
+      '햇살처럼 환하게 정면 미소! 😊',
+      '얼굴 옆에 상큼한 한 손 브이! ✌️',
+      '콩닥콩닥 작은 손가락 하트! 🫰',
+      '반갑게 두 손 흔들어 안녕! 👋',
+      '호기심 가득하게 턱 괴고 생각 중! 🤔',
+      '행복하게 두 눈 꼭 감고 미소! 😌',
+      '멋쟁이 모델처럼 살짝 옆 바라보기! 😎',
+      '강아지처럼 귀엽게 고개 갸웃! 🐶',
+      '수줍게 두 손으로 얼굴 반 가리기! 🙈',
+      '우리 반 숫자를 손가락으로 짠! 3️⃣',
+      '필통이나 연필 소품 들고 찰칵! ✏️',
+      '재치 있게 양쪽 어깨 으쓱! 🤷',
+      '친구와 다정하게 마주 보며 웃기! 😄',
+      '세상에서 제일 멋진 나만의 자유 포즈! 🌟'
     ];
 
     const AR_PROPS = [
-      { id: 'none', name: '없음', emoji: '🚫' },
-      { id: 'crown', name: '반짝 왕관', emoji: '👑' },
-      { id: 'glasses', name: '멋쟁이 안경', emoji: '🕶️' },
-      { id: 'spring', name: '벚꽃 머리띠', emoji: '🌸' },
-      { id: 'bunny', name: '토끼 귀', emoji: '🐰' },
-      { id: 'owl', name: '부엉이 모자', emoji: '🦉' }
+      { id: 'none', name: '없음', emoji: '🚫', cat: 'all' },
+      // 머리띠 · 핀 (10종)
+      { id: 'bunny', name: '토끼 머리띠', emoji: '🐰', cat: 'band' },
+      { id: 'cat', name: '고양이 귀', emoji: '🐱', cat: 'band' },
+      { id: 'bear', name: '곰 귀', emoji: '🐻', cat: 'band' },
+      { id: 'puppy', name: '강아지 귀', emoji: '🐶', cat: 'band' },
+      { id: 'dino', name: '공룡 머리띠', emoji: '🦖', cat: 'band' },
+      { id: 'devil', name: '악마 뿔', emoji: '😈', cat: 'band' },
+      { id: 'ribbon', name: '리본 머리핀', emoji: '🎀', cat: 'band' },
+      { id: 'flower_crown', name: '꽃 화관', emoji: '🌸', cat: 'band' },
+      { id: 'crown', name: '보석 왕관', emoji: '👑', cat: 'band' },
+      { id: 'hairpin', name: '진주 꽃핀', emoji: '🌼', cat: 'band' },
+      // 안경 (5종)
+      { id: 'heart_glasses', name: '하트 안경', emoji: '🩷', cat: 'glasses' },
+      { id: 'star_glasses', name: '별 안경', emoji: '⭐', cat: 'glasses' },
+      { id: 'horn_glasses', name: '뿔테 안경', emoji: '👓', cat: 'glasses' },
+      { id: 'sunglasses', name: '선글라스', emoji: '🕶️', cat: 'glasses' },
+      { id: 'party_glasses', name: '파티 안경', emoji: '🎂', cat: 'glasses' },
+      // 모자 · 코스튬 (6종)
+      { id: 'grad_cap', name: '학사모', emoji: '🎓', cat: 'hat' },
+      { id: 'bday_hat', name: '생일 모자', emoji: '🥳', cat: 'hat' },
+      { id: 'santa_hat', name: '산타 모자', emoji: '🎅', cat: 'hat' },
+      { id: 'pumpkin_hat', name: '호박 모자', emoji: '🎃', cat: 'hat' },
+      { id: 'animal_hat', name: '동물 털모자', emoji: '🐕', cat: 'hat' },
+      { id: 'cape', name: '코스튬 망토', emoji: '🧣', cat: 'hat' }
     ];
 
     const FRAMES = [
@@ -803,6 +857,9 @@
       poseEnabled: true,
       currentMissionIdx: 0,
       arProp: 'none',
+      arCategory: 'all',
+      arOffsetY: 0,
+      arScale: 1,
       isAutoShooting: false,
 
       photos: [],           // { id, img (HTMLImageElement), dataUrl }
@@ -996,29 +1053,365 @@
     function drawARPropOnContext(ctx, w, h, propId) {
       if (!propId || propId === 'none') return;
       ctx.save();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const font = "'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-      if (propId === 'crown') {
-        ctx.font = `${Math.round(w * 0.2)}px ${font}`;
-        ctx.fillText('👑', w * 0.5, h * 0.22);
-      } else if (propId === 'glasses') {
-        ctx.font = `${Math.round(w * 0.24)}px ${font}`;
-        ctx.fillText('🕶️', w * 0.5, h * 0.44);
-      } else if (propId === 'spring') {
-        ctx.font = `${Math.round(w * 0.13)}px ${font}`;
-        ctx.fillText('🌸', w * 0.34, h * 0.22);
-        ctx.fillText('🌷', w * 0.5, h * 0.18);
-        ctx.fillText('🌸', w * 0.66, h * 0.22);
-      } else if (propId === 'bunny') {
-        ctx.font = `${Math.round(w * 0.22)}px ${font}`;
-        ctx.fillText('🐰', w * 0.5, h * 0.2);
-      } else if (propId === 'owl') {
-        ctx.font = `${Math.round(w * 0.19)}px ${font}`;
-        ctx.fillText('🎓', w * 0.5, h * 0.2);
-        ctx.font = `${Math.round(w * 0.09)}px ${font}`;
-        ctx.fillText('🦉', w * 0.85, h * 0.85);
+      const cx = w * 0.5;
+      const baseScale = (w / 640) * (state.arScale || 1);
+      const oy = (state.arOffsetY || 0) * h;
+
+      // 머리띠 기본 반원 그리기 도우미
+      const drawBandArc = (cy, rx, ry, color, lw = 14) => {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.08, Math.PI * 1.92);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      };
+
+      // 별 모양 경로 도우미
+      const drawStarPath = (sx, sy, outerR, innerR, pts = 5) => {
+        ctx.beginPath();
+        for (let i = 0; i < pts * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / pts - Math.PI / 2;
+          if (i === 0) ctx.moveTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r);
+          else ctx.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r);
+        }
+        ctx.closePath();
+      };
+
+      // 하트 모양 경로 도우미
+      const drawHeartPath = (hx, hy, size) => {
+        ctx.beginPath();
+        ctx.moveTo(hx, hy + size * 0.38);
+        ctx.bezierCurveTo(hx - size * 0.65, hy - size * 0.1, hx - size * 0.55, hy - size * 0.62, hx, hy - size * 0.22);
+        ctx.bezierCurveTo(hx + size * 0.55, hy - size * 0.62, hx + size * 0.65, hy - size * 0.1, hx, hy + size * 0.38);
+        ctx.closePath();
+      };
+
+      // 꽃 모양 도우미
+      const drawFlower = (fx, fy, r, petalCol, centerCol = '#FDE047') => {
+        for (let i = 0; i < 5; i++) {
+          const a = (i * Math.PI * 2) / 5;
+          ctx.beginPath();
+          ctx.arc(fx + Math.cos(a) * r * 0.62, fy + Math.sin(a) * r * 0.62, r * 0.52, 0, Math.PI * 2);
+          ctx.fillStyle = petalCol;
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(fx, fy, r * 0.38, 0, Math.PI * 2);
+        ctx.fillStyle = centerCol;
+        ctx.fill();
+      };
+
+      const headY = h * 0.25 + oy;
+      const eyeY = h * 0.44 + oy;
+      const s = baseScale;
+
+      if (propId === 'bunny') {
+        drawBandArc(headY + 34 * s, 96 * s, 72 * s, '#FFFFFF', 14 * s);
+        [-1, 1].forEach(dir => {
+          ctx.save();
+          ctx.translate(cx + dir * 42 * s, headY - 46 * s);
+          ctx.rotate(dir * 0.14);
+          ctx.beginPath(); ctx.ellipse(0, 0, 26 * s, 68 * s, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+          ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3 * s; ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(0, 5 * s, 14 * s, 46 * s, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#FBCFE8'; ctx.fill();
+          ctx.restore();
+        });
+      } else if (propId === 'cat') {
+        drawBandArc(headY + 38 * s, 94 * s, 68 * s, '#1E293B', 13 * s);
+        [-1, 1].forEach(dir => {
+          ctx.beginPath();
+          ctx.moveTo(cx + dir * 24 * s, headY - 22 * s);
+          ctx.lineTo(cx + dir * 74 * s, headY - 76 * s);
+          ctx.lineTo(cx + dir * 88 * s, headY + 4 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#1E293B'; ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx + dir * 36 * s, headY - 18 * s);
+          ctx.lineTo(cx + dir * 68 * s, headY - 56 * s);
+          ctx.lineTo(cx + dir * 76 * s, headY - 6 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#F9A8D4'; ctx.fill();
+        });
+      } else if (propId === 'bear') {
+        drawBandArc(headY + 40 * s, 96 * s, 70 * s, '#925B33', 15 * s);
+        [-1, 1].forEach(dir => {
+          ctx.beginPath(); ctx.arc(cx + dir * 74 * s, headY - 28 * s, 34 * s, 0, Math.PI * 2);
+          ctx.fillStyle = '#925B33'; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + dir * 74 * s, headY - 26 * s, 19 * s, 0, Math.PI * 2);
+          ctx.fillStyle = '#E7C29F'; ctx.fill();
+        });
+      } else if (propId === 'puppy') {
+        drawBandArc(headY + 34 * s, 92 * s, 64 * s, '#F5EBDC', 15 * s);
+        [-1, 1].forEach(dir => {
+          ctx.save();
+          ctx.translate(cx + dir * 92 * s, headY + 30 * s);
+          ctx.rotate(dir * 0.25);
+          ctx.beginPath(); ctx.ellipse(0, 0, 28 * s, 68 * s, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#D9B382'; ctx.fill();
+          ctx.strokeStyle = '#B88D58'; ctx.lineWidth = 3 * s; ctx.stroke();
+          ctx.restore();
+        });
+      } else if (propId === 'dino') {
+        drawBandArc(headY + 42 * s, 96 * s, 70 * s, '#5B8A3C', 17 * s);
+        [-0.45, -0.16, 0.16, 0.45].forEach(ang => {
+          ctx.save();
+          const px = cx + Math.sin(ang) * 96 * s;
+          const py = headY + 42 * s - Math.cos(ang) * 76 * s;
+          ctx.translate(px, py);
+          ctx.rotate(ang);
+          ctx.beginPath();
+          ctx.moveTo(-16 * s, 10 * s);
+          ctx.lineTo(0, -28 * s);
+          ctx.lineTo(16 * s, 10 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#FACC15'; ctx.fill();
+          ctx.strokeStyle = '#CA8A04'; ctx.lineWidth = 2.5 * s; ctx.stroke();
+          ctx.restore();
+        });
+      } else if (propId === 'devil') {
+        drawBandArc(headY + 40 * s, 94 * s, 68 * s, '#1E293B', 11 * s);
+        [-1, 1].forEach(dir => {
+          ctx.beginPath();
+          ctx.moveTo(cx + dir * 48 * s, headY - 12 * s);
+          ctx.quadraticCurveTo(cx + dir * 92 * s, headY - 38 * s, cx + dir * 78 * s, headY - 82 * s);
+          ctx.quadraticCurveTo(cx + dir * 56 * s, headY - 52 * s, cx + dir * 32 * s, headY - 22 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#DC2626'; ctx.fill();
+          ctx.strokeStyle = '#991B1B'; ctx.lineWidth = 3 * s; ctx.stroke();
+        });
+      } else if (propId === 'ribbon') {
+        const ry = headY - 14 * s;
+        // 리본 꼬리
+        [-1, 1].forEach(dir => {
+          ctx.beginPath();
+          ctx.moveTo(cx, ry);
+          ctx.lineTo(cx + dir * 44 * s, ry + 52 * s);
+          ctx.lineTo(cx + dir * 18 * s, ry + 58 * s);
+          ctx.lineTo(cx, ry + 16 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#F472B6'; ctx.fill();
+        });
+        // 리본 날개
+        [-1, 1].forEach(dir => {
+          ctx.beginPath();
+          ctx.moveTo(cx, ry);
+          ctx.bezierCurveTo(cx + dir * 40 * s, ry - 48 * s, cx + dir * 88 * s, ry - 26 * s, cx + dir * 76 * s, ry + 10 * s);
+          ctx.bezierCurveTo(cx + dir * 68 * s, ry + 34 * s, cx + dir * 26 * s, ry + 24 * s, cx, ry + 4 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#F9A8D4'; ctx.fill();
+          ctx.strokeStyle = '#EC4899'; ctx.lineWidth = 3 * s; ctx.stroke();
+        });
+        ctx.beginPath(); ctx.ellipse(cx, ry + 2 * s, 16 * s, 14 * s, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#EC4899'; ctx.fill();
+      } else if (propId === 'flower_crown') {
+        drawBandArc(headY + 18 * s, 118 * s, 32 * s, '#65A30D', 9 * s);
+        const pts = [
+          [-96, 6, '#F472B6'], [-60, -8, '#FFFFFF'], [-20, -14, '#FB7185'],
+          [20, -14, '#FBCFE8'], [60, -8, '#F472B6'], [96, 6, '#FFFFFF']
+        ];
+        pts.forEach(([dx, dy, col]) => {
+          drawFlower(cx + dx * s, headY + dy * s, 18 * s, col, '#FDE047');
+        });
+      } else if (propId === 'crown') {
+        const cy = headY - 8 * s;
+        ctx.beginPath();
+        ctx.moveTo(cx - 72 * s, cy + 28 * s);
+        ctx.lineTo(cx - 82 * s, cy - 30 * s);
+        ctx.lineTo(cx - 38 * s, cy + 2 * s);
+        ctx.lineTo(cx, cy - 52 * s);
+        ctx.lineTo(cx + 38 * s, cy + 2 * s);
+        ctx.lineTo(cx + 82 * s, cy - 30 * s);
+        ctx.lineTo(cx + 72 * s, cy + 28 * s);
+        ctx.closePath();
+        const cg = ctx.createLinearGradient(cx, cy - 52 * s, cx, cy + 28 * s);
+        cg.addColorStop(0, '#FEF08A'); cg.addColorStop(1, '#EAB308');
+        ctx.fillStyle = cg; ctx.fill();
+        ctx.strokeStyle = '#B45309'; ctx.lineWidth = 4 * s; ctx.stroke();
+        // 보석
+        ctx.beginPath(); ctx.arc(cx, cy + 6 * s, 10 * s, 0, Math.PI * 2); ctx.fillStyle = '#EF4444'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx - 44 * s, cy + 12 * s, 7 * s, 0, Math.PI * 2); ctx.fillStyle = '#3B82F6'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 44 * s, cy + 12 * s, 7 * s, 0, Math.PI * 2); ctx.fillStyle = '#3B82F6'; ctx.fill();
+      } else if (propId === 'hairpin') {
+        const px = cx + 76 * s;
+        const py = headY + 4 * s;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(0.28);
+        ctx.beginPath(); ctx.roundRect(-52 * s, -8 * s, 88 * s, 16 * s, 8 * s);
+        ctx.fillStyle = '#F59E0B'; ctx.fill();
+        drawFlower(24 * s, 0, 24 * s, '#FFFBEB', '#FEF08A');
+        ctx.strokeStyle = '#D97706'; ctx.lineWidth = 2 * s;
+        ctx.beginPath(); ctx.arc(24 * s, 0, 7 * s, 0, Math.PI * 2); ctx.stroke();
+        drawFlower(-34 * s, 0, 14 * s, '#FFFFFF', '#FDE68A');
+        ctx.restore();
+      } else if (propId === 'heart_glasses') {
+        ctx.strokeStyle = '#F472B6'; ctx.lineWidth = 9 * s;
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.28)';
+        [-58 * s, 58 * s].forEach(dx => {
+          drawHeartPath(cx + dx, eyeY + 8 * s, 96 * s);
+          ctx.fill(); ctx.stroke();
+        });
+        ctx.beginPath(); ctx.moveTo(cx - 12 * s, eyeY - 4 * s); ctx.lineTo(cx + 12 * s, eyeY - 4 * s); ctx.stroke();
+      } else if (propId === 'star_glasses') {
+        ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 9 * s;
+        ctx.fillStyle = 'rgba(254, 240, 138, 0.25)';
+        [-60 * s, 60 * s].forEach(dx => {
+          drawStarPath(cx + dx, eyeY, 52 * s, 25 * s, 5);
+          ctx.fill(); ctx.stroke();
+        });
+        ctx.beginPath(); ctx.moveTo(cx - 16 * s, eyeY - 6 * s); ctx.lineTo(cx + 16 * s, eyeY - 6 * s); ctx.stroke();
+      } else if (propId === 'horn_glasses') {
+        ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 10 * s;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+        [-58 * s, 58 * s].forEach(dx => {
+          ctx.beginPath(); ctx.roundRect(cx + dx - 44 * s, eyeY - 34 * s, 88 * s, 68 * s, 22 * s);
+          ctx.fill(); ctx.stroke();
+        });
+        ctx.beginPath(); ctx.moveTo(cx - 14 * s, eyeY - 12 * s); ctx.quadraticCurveTo(cx, eyeY - 20 * s, cx + 14 * s, eyeY - 12 * s); ctx.stroke();
+      } else if (propId === 'sunglasses') {
+        ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 8 * s;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        [-60 * s, 60 * s].forEach(dx => {
+          ctx.beginPath(); ctx.roundRect(cx + dx - 48 * s, eyeY - 34 * s, 96 * s, 68 * s, [10 * s, 10 * s, 28 * s, 28 * s]);
+          ctx.fill(); ctx.stroke();
+          // 렌즈 반짝임
+          ctx.beginPath(); ctx.moveTo(cx + dx - 30 * s, eyeY - 18 * s); ctx.lineTo(cx + dx - 8 * s, eyeY - 18 * s);
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 5 * s; ctx.stroke();
+          ctx.strokeStyle = '#0F172A'; ctx.lineWidth = 8 * s;
+        });
+        ctx.beginPath(); ctx.moveTo(cx - 14 * s, eyeY - 18 * s); ctx.lineTo(cx + 14 * s, eyeY - 18 * s); ctx.stroke();
+      } else if (propId === 'party_glasses') {
+        // 흰 테두리 + 핑크 렌즈 + 케이크 생일 초
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 11 * s;
+        ctx.fillStyle = 'rgba(251, 207, 232, 0.45)';
+        [-58 * s, 58 * s].forEach(dx => {
+          ctx.beginPath(); ctx.arc(cx + dx, eyeY + 6 * s, 44 * s, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+          // 생크림
+          ctx.fillStyle = '#FFFFFF';
+          [-26, 0, 26].forEach(cdx => {
+            ctx.beginPath(); ctx.arc(cx + dx + cdx * s, eyeY - 36 * s, 16 * s, 0, Math.PI * 2); ctx.fill();
+          });
+          // 초 3개
+          [-22, 0, 22].forEach((cdx, ci) => {
+            const cCols = ['#60A5FA', '#F472B6', '#34D399'];
+            ctx.fillStyle = cCols[ci];
+            ctx.fillRect(cx + dx + (cdx - 5) * s, eyeY - 76 * s, 10 * s, 32 * s);
+            ctx.beginPath(); ctx.ellipse(cx + dx + cdx * s, eyeY - 86 * s, 5 * s, 10 * s, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#FACC15'; ctx.fill();
+          });
+          ctx.fillStyle = 'rgba(251, 207, 232, 0.45)';
+        });
+        ctx.beginPath(); ctx.moveTo(cx - 14 * s, eyeY + 2 * s); ctx.lineTo(cx + 14 * s, eyeY + 2 * s); ctx.stroke();
+      } else if (propId === 'grad_cap') {
+        const gy = headY - 14 * s;
+        // 모자 밑부분
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath(); ctx.roundRect(cx - 64 * s, gy - 4 * s, 128 * s, 46 * s, [0, 0, 22 * s, 22 * s]); ctx.fill();
+        // 사각 보드
+        ctx.beginPath();
+        ctx.moveTo(cx, gy - 54 * s);
+        ctx.lineTo(cx + 114 * s, gy - 12 * s);
+        ctx.lineTo(cx, gy + 24 * s);
+        ctx.lineTo(cx - 114 * s, gy - 12 * s);
+        ctx.closePath();
+        ctx.fillStyle = '#0F172A'; ctx.fill();
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 3 * s; ctx.stroke();
+        // 노란 술
+        ctx.beginPath(); ctx.moveTo(cx, gy - 14 * s); ctx.lineTo(cx + 82 * s, gy - 4 * s); ctx.lineTo(cx + 82 * s, gy + 44 * s);
+        ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 6 * s; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + 82 * s, gy + 48 * s, 10 * s, 0, Math.PI * 2); ctx.fillStyle = '#EAB308'; ctx.fill();
+      } else if (propId === 'bday_hat') {
+        const by = headY + 12 * s;
+        ctx.beginPath();
+        ctx.moveTo(cx - 66 * s, by);
+        ctx.lineTo(cx, by - 128 * s);
+        ctx.lineTo(cx + 66 * s, by);
+        ctx.closePath();
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = '#F59E0B'; ctx.lineWidth = 5 * s; ctx.stroke();
+        // 물방울 무늬
+        const dots = [[0, -82, '#F472B6'], [-22, -48, '#38BDF8'], [20, -44, '#FACC15'], [-34, -18, '#A78BFA'], [6, -20, '#34D399'], [36, -16, '#FB7185']];
+        dots.forEach(([dx, dy, col]) => {
+          ctx.beginPath(); ctx.arc(cx + dx * s, by + dy * s, 10 * s, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+        });
+        // 꼭대기 폼폼
+        ctx.beginPath(); ctx.arc(cx, by - 134 * s, 18 * s, 0, Math.PI * 2); ctx.fillStyle = '#FACC15'; ctx.fill();
+      } else if (propId === 'santa_hat') {
+        const sy = headY + 14 * s;
+        ctx.beginPath();
+        ctx.moveTo(cx - 88 * s, sy);
+        ctx.quadraticCurveTo(cx - 24 * s, sy - 118 * s, cx + 62 * s, sy - 86 * s);
+        ctx.quadraticCurveTo(cx + 106 * s, sy - 66 * s, cx + 102 * s, sy - 22 * s);
+        ctx.lineTo(cx + 76 * s, sy);
+        ctx.closePath();
+        ctx.fillStyle = '#DC2626'; ctx.fill();
+        // 하얀 털 테두리 & 방울
+        ctx.beginPath(); ctx.roundRect(cx - 96 * s, sy - 22 * s, 192 * s, 36 * s, 18 * s);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 106 * s, sy - 16 * s, 22 * s, 0, Math.PI * 2); ctx.fill();
+      } else if (propId === 'pumpkin_hat') {
+        const py = headY + 10 * s;
+        [-48, -24, 24, 48, 0].forEach((dx, i) => {
+          ctx.beginPath();
+          ctx.ellipse(cx + dx * s, py - 24 * s, (i === 4 ? 38 : 34) * s, 46 * s, 0, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 === 0 ? '#F97316' : '#FB923C'; ctx.fill();
+          ctx.strokeStyle = '#C2410C'; ctx.lineWidth = 3 * s; ctx.stroke();
+        });
+        // 꼭지 & 나뭇잎
+        ctx.beginPath(); ctx.roundRect(cx - 8 * s, py - 92 * s, 16 * s, 28 * s, 6 * s); ctx.fillStyle = '#4D7C0F'; ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx + 22 * s, py - 74 * s, 20 * s, 10 * s, 0.3, 0, Math.PI * 2); ctx.fillStyle = '#65A30D'; ctx.fill();
+      } else if (propId === 'animal_hat') {
+        const ay = headY + 26 * s;
+        // 털모자 귀달이
+        [-1, 1].forEach(dir => {
+          ctx.beginPath(); ctx.roundRect(cx + dir * 94 * s - 22 * s, ay - 22 * s, 44 * s, 138 * s, 22 * s);
+          ctx.fillStyle = '#E5A96A'; ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + dir * 94 * s, ay + 124 * s, 20 * s, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFBEB'; ctx.fill();
+        });
+        // 위쪽 강아지 모자 본체
+        ctx.beginPath(); ctx.ellipse(cx, ay - 36 * s, 102 * s, 58 * s, 0, Math.PI, Math.PI * 2);
+        ctx.fillStyle = '#E5A96A'; ctx.fill();
+        // 귀 2개
+        [-1, 1].forEach(dir => {
+          ctx.beginPath();
+          ctx.moveTo(cx + dir * 42 * s, ay - 76 * s);
+          ctx.lineTo(cx + dir * 82 * s, ay - 118 * s);
+          ctx.lineTo(cx + dir * 92 * s, ay - 56 * s);
+          ctx.closePath();
+          ctx.fillStyle = '#E5A96A'; ctx.fill();
+        });
+        // 모자 앞쪽 강아지 눈·코
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath(); ctx.arc(cx - 26 * s, ay - 56 * s, 6 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 26 * s, ay - 56 * s, 6 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx, ay - 46 * s, 9 * s, 6 * s, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (propId === 'cape') {
+        // 하단 어깨에 두르는 빨간 코스튬 망토
+        const cy = h * 0.78 + oy;
+        ctx.beginPath();
+        ctx.moveTo(cx - 110 * s, cy - 26 * s);
+        ctx.lineTo(cx + 110 * s, cy - 26 * s);
+        ctx.lineTo(cx + 185 * s, h + 10);
+        ctx.lineTo(cx - 185 * s, h + 10);
+        ctx.closePath();
+        ctx.fillStyle = '#B91C1C'; ctx.fill();
+        // 하얀 털 카라 & 방울 끈
+        ctx.beginPath(); ctx.roundRect(cx - 116 * s, cy - 42 * s, 232 * s, 32 * s, 16 * s);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.strokeStyle = '#FECDD3'; ctx.lineWidth = 4 * s;
+        ctx.beginPath(); ctx.moveTo(cx, cy - 12 * s); ctx.lineTo(cx - 26 * s, cy + 44 * s); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, cy - 12 * s); ctx.lineTo(cx + 26 * s, cy + 44 * s); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(cx - 26 * s, cy + 48 * s, 12 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(cx + 26 * s, cy + 48 * s, 12 * s, 0, Math.PI * 2); ctx.fill();
       }
+
       ctx.restore();
     }
 
@@ -1107,12 +1500,15 @@
       btnAuto.textContent = '🎬 촬영 중...';
       pill.classList.remove('hidden');
 
+      // 이번 촬영에서 겹치지 않게 랜덤 포즈 순서 섞기
+      const shuffledIdx = POSE_MISSIONS.map((_, i) => i).sort(() => Math.random() - 0.5);
+
       for (let shot = 0; shot < remaining; shot++) {
         if (!state.isAutoShooting) break;
         const currShotNum = state.photos.length + 1;
         pill.textContent = `● 촬영 중 ${currShotNum} / ${targetTotal}`;
-        // 포즈 미션 자동 변경
-        state.currentMissionIdx = (currShotNum - 1) % POSE_MISSIONS.length;
+        // 포즈 미션 랜덤 자동 변경 (한 촬영 내 중복 없음)
+        state.currentMissionIdx = shuffledIdx[shot % shuffledIdx.length];
         updatePoseMissionUI(currShotNum);
 
         cdOverlay.classList.remove('hidden');
@@ -1607,7 +2003,7 @@
       if (state.drawMode) {
         btn.textContent = 'ON (그리는 중)';
         btn.className = 'px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs sm:text-sm font-black shadow-sm';
-        hint.textContent = '🖍️ 사진 위를 손가락이나 마우스로 쓱쓱 그려 보세요!';
+        hint.textContent = '🖍️ 사진 위에 손가락이나 마우스로 자유롭게 그려 보세요!';
         decoCanvas.style.cursor = 'crosshair';
       } else {
         btn.textContent = 'OFF (스티커 이동)';
@@ -1618,20 +2014,32 @@
     }
 
     function initControls() {
+      // 부엉이 마스코트 및 기본 학급 설정 반영
       document.getElementById('owl-guide-avatar').innerHTML = OWL_SVG;
       document.getElementById('header-class-badge').textContent = teacherCfg.className;
       document.getElementById('inp-frame-class').value = state.frameClass;
       document.getElementById('inp-frame-memo').value = state.frameMemo;
 
-      // AR 소품 버튼 생성
+      // AR 소품 버튼 생성 (카테고리 필터 + 위치·크기 미세 조절)
       const arGrid = document.getElementById('ar-prop-grid');
+      const arAdjustBar = document.getElementById('ar-adjust-bar');
+
       function renderARButtons() {
-        arGrid.innerHTML = AR_PROPS.map(p => `
-          <button type="button" data-ar="${p.id}" class="py-2 px-1 rounded-xl border-2 text-xs font-black transition ${state.arProp === p.id ? 'bg-amber-400 text-white border-amber-500 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-300'}">
-            <div class="text-lg">${p.emoji}</div>
-            <div>${p.name}</div>
+        document.querySelectorAll('.ar-cat-btn').forEach(b => {
+          const on = b.dataset.arCat === state.arCategory;
+          b.className = `ar-cat-btn px-2 py-0.5 rounded-lg text-[11px] font-black transition ${on ? 'bg-amber-400 text-white' : 'bg-slate-100 text-slate-600 hover:bg-amber-50'}`;
+        });
+
+        const visibleProps = AR_PROPS.filter(p => p.id === 'none' || state.arCategory === 'all' || p.cat === state.arCategory);
+        arGrid.innerHTML = visibleProps.map(p => `
+          <button type="button" data-ar="${p.id}" class="py-1.5 px-1 rounded-xl border-2 text-[11px] font-black transition ${state.arProp === p.id ? 'bg-amber-400 text-white border-amber-500 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-300'}">
+            <div class="text-base leading-tight">${p.emoji}</div>
+            <div class="truncate mt-0.5">${p.name}</div>
           </button>
         `).join('');
+
+        arAdjustBar.classList.toggle('hidden', state.arProp === 'none');
+
         arGrid.querySelectorAll('[data-ar]').forEach(btn => {
           btn.addEventListener('click', () => {
             SoundFX.playClick();
@@ -1640,6 +2048,21 @@
           });
         });
       }
+
+      document.querySelectorAll('.ar-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.playClick();
+          state.arCategory = btn.dataset.arCat;
+          renderARButtons();
+        });
+      });
+
+      document.getElementById('btn-ar-up').addEventListener('click', () => { SoundFX.playClick(); state.arOffsetY = Math.max(-0.22, state.arOffsetY - 0.03); });
+      document.getElementById('btn-ar-down').addEventListener('click', () => { SoundFX.playClick(); state.arOffsetY = Math.min(0.22, state.arOffsetY + 0.03); });
+      document.getElementById('btn-ar-small').addEventListener('click', () => { SoundFX.playClick(); state.arScale = Math.max(0.65, state.arScale - 0.1); });
+      document.getElementById('btn-ar-big').addEventListener('click', () => { SoundFX.playClick(); state.arScale = Math.min(1.5, state.arScale + 0.1); });
+      document.getElementById('btn-ar-reset').addEventListener('click', () => { SoundFX.playClick(); state.arOffsetY = 0; state.arScale = 1; });
+
       renderARButtons();
 
       // 프레임 버튼 생성
@@ -1809,36 +2232,16 @@
         videoEl.style.transform = state.mirror ? 'scaleX(-1)' : 'none';
         document.getElementById('btn-mirror-cam').textContent = state.mirror ? '🪞 거울 ON' : '🪞 거울 OFF';
       });
-      tabUp.addEventListener('click', () => {
-        SoundFX.playClick();
-        state.inputTab = 'upload';
-        tabUp.className = 'px-4 py-2 rounded-xl text-sm font-black bg-sky-500 text-white shadow-sm transition';
-        tabCam.className = 'px-4 py-2 rounded-xl text-sm font-black text-slate-600 hover:text-slate-800 transition';
-        document.getElementById('camera-panel').classList.add('hidden');
-        document.getElementById('upload-panel').classList.remove('hidden');
-      });
-
-      // 카메라 버튼들
-      document.getElementById('btn-start-cam').addEventListener('click', () => { SoundFX.playClick(); startCamera(); });
-      document.getElementById('btn-flip-cam').addEventListener('click', () => {
-        SoundFX.playClick();
-        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
-        state.mirror = (state.facingMode === 'user');
-        document.getElementById('btn-mirror-cam').textContent = state.mirror ? '🪞 거울 모드 ON' : '🪞 거울 모드 OFF';
-        if (state.stream) startCamera();
-      });
-      document.getElementById('btn-mirror-cam').addEventListener('click', () => {
-        SoundFX.playClick();
-        state.mirror = !state.mirror;
-        videoEl.style.transform = state.mirror ? 'scaleX(-1)' : 'none';
-        document.getElementById('btn-mirror-cam').textContent = state.mirror ? '🪞 거울 모드 ON' : '🪞 거울 모드 OFF';
-      });
       document.getElementById('btn-snap-one').addEventListener('click', captureOneFrame);
       document.getElementById('btn-auto-shoot').addEventListener('click', runAutoShoot);
 
       document.getElementById('btn-reroll-pose').addEventListener('click', () => {
         SoundFX.playClick();
-        state.currentMissionIdx = (state.currentMissionIdx + 1) % POSE_MISSIONS.length;
+        let nextIdx = state.currentMissionIdx;
+        while (nextIdx === state.currentMissionIdx && POSE_MISSIONS.length > 1) {
+          nextIdx = Math.floor(Math.random() * POSE_MISSIONS.length);
+        }
+        state.currentMissionIdx = nextIdx;
         updatePoseMissionUI();
       });
       document.getElementById('chk-pose-mission').addEventListener('change', (e) => {
