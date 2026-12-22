@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 반 배움 놀이터 - 학급 앱 런처</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Jua (친근한 초등 교실 느낌) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif'],
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.95) translateY(8px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            }
+          },
+          animation: {
+            floatSlow: 'floatSlow 3.2s ease-in-out infinite',
+            popIn: 'popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-amber-50 via-sky-50 to-emerald-50 text-slate-800 font-sans antialiased selection:bg-amber-200">
+
+  <!-- =========================================================
+       상단 헤더 영역 (학급명, 시계, 소리/전체화면/선생님 편집)
+       ========================================================= -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3">
+    <div class="bg-white/90 backdrop-blur-md border-2 border-amber-200 rounded-3xl shadow-md px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <!-- 학급 로고 및 제목 -->
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center text-2xl sm:text-3xl shadow-sm animate-floatSlow">
+          🏫
+        </div>
+        <div>
+          <h1 id="class-title" class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
+            3학년 우리 반 배움 놀이터
+          </h1>
+          <p id="live-clock" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
+            날짜와 시간을 불러오는 중...
+          </p>
+        </div>
+      </div>
+
+      <!-- 교실 제어 버튼 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-sound" type="button" class="px-3.5 py-2.5 rounded-2xl bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-300 text-sm font-extrabold text-slate-700 transition active:scale-95 flex items-center gap-1.5">
+          🔊 소리 켜짐
+        </button>
+        <button id="btn-fullscreen" type="button" class="px-3.5 py-2.5 rounded-2xl bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 text-sm font-extrabold text-slate-700 transition active:scale-95 flex items-center gap-1.5">
+          🖥️ 전체화면
+        </button>
+        <button id="btn-teacher-mode" type="button" class="px-3.5 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-sm font-extrabold text-indigo-700 transition active:scale-95 flex items-center gap-1.5">
+          ⚙️ 선생님 관리
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       메인 콘텐츠 영역
+       ========================================================= -->
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-14 space-y-6">
+
+    <!-- 1. 선생님의 오늘 한마디 (알림판) -->
+    <section class="bg-white/95 border-2 border-sky-200 rounded-3xl px-5 py-4 shadow-sm flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-2xl bg-sky-100 flex items-center justify-center text-2xl shrink-0">
+        📢
+      </div>
+      <div class="flex-1 min-w-0">
+        <span class="inline-block text-xs font-black text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full mb-1">
+          선생님의 오늘 안내
+        </span>
+        <p id="class-notice" class="text-sm sm:text-base font-bold text-slate-700 leading-snug break-keep">
+          오늘 수업 시간에는 아래 '나의 꿈과 롤 모델 탐험대' 버튼을 눌러 활동해 보아요!
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 오늘의 대표 수업 앱 배너 (가장 눈에 띄는 영역) -->
+    <section id="featured-section" class="animate-popIn">
+      <!-- JS에서 동적으로 렌더링됩니다 -->
+    </section>
+
+    <!-- 3. 카테고리 필터 탭 -->
+    <section class="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div id="category-tabs" class="flex flex-wrap items-center gap-2">
+        <!-- JS에서 카테고리 버튼 렌더링 -->
+      </div>
+      <span id="app-count-badge" class="text-xs sm:text-sm font-extrabold text-slate-500 bg-white/80 border border-slate-200 px-3.5 py-1.5 rounded-full">
+        총 0개의 앱
+      </span>
+    </section>
+
+    <!-- 4. 우리 반 앱 카드 그리드 -->
+    <section id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- JS에서 앱 카드 렌더링 -->
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       하단 푸터
+       ========================================================= -->
+  <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center">
+    <p class="text-xs sm:text-sm font-semibold text-slate-400">
+      💡 태블릿 홈 화면에 추가해 두면 매일 터치 한 번으로 바로 들어올 수 있어요!
+    </p>
+  </footer>
+
+  <!-- =========================================================
+       공용 안내 모달 (alert 대체용: 준비 중 앱 안내 등)
+       ========================================================= -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl animate-popIn">
+      <div id="info-modal-emoji" class="text-5xl mb-3">🦉</div>
+      <h2 id="info-modal-title" class="text-xl font-black text-slate-800 mb-2">준비 중인 앱이에요!</h2>
+      <p id="info-modal-desc" class="text-sm sm:text-base font-bold text-slate-600 leading-relaxed mb-6 break-keep">
+        선생님이 열심히 만들고 있어요. 곧 멋지게 완성해서 만나요!
+      </p>
+      <button id="btn-close-info" type="button" class="w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-white font-black text-base shadow-md transition active:scale-95">
+        알겠어요! 확인
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       선생님 관리 모달 (학급 정보 수정, 새 앱 추가, 설정 초기화)
+       ========================================================= -->
+  <div id="teacher-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-indigo-200 animate-popIn">
+      <!-- 모달 헤더 -->
+      <div class="px-6 py-4 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">⚙️</span>
+          <h2 class="text-lg sm:text-xl font-black text-indigo-950">선생님 런처 관리 모드</h2>
+        </div>
+        <button id="btn-close-teacher" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-sm font-extrabold text-slate-600 hover:bg-slate-100">
+          ✖ 닫기
+        </button>
+      </div>
+
+      <!-- 모달 바디 -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- 안내 문구 -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm font-bold text-amber-900 leading-relaxed">
+          💡 여기서 수정한 내용은 <strong>현재 화면에 바로 반영</strong>됩니다.<br>
+          학생 모두에게 적용할 때는 코드를 직접 찾을 필요 없이, 맨 아래 <strong>[💾 index.html 파일 저장]</strong>(GitHub용) 또는 <strong>[📋 전체 HTML 복사]</strong>(구글 사이트에서 <code>Ctrl+A</code> → <code>Ctrl+V</code>)를 이용하세요!
+        </div>
+
+        <!-- 1. 학급 기본 정보 -->
+        <div class="space-y-3">
+          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">🏫 학급 이름 및 오늘 안내</h3>
+          <div class="grid grid-cols-1 gap-3">
+            <div>
+              <label for="edit-class-title" class="block text-xs font-extrabold text-slate-500 mb-1">런처 제목 (학급명)</label>
+              <input id="edit-class-title" type="text" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
+            </div>
+            <div>
+              <label for="edit-class-notice" class="block text-xs font-extrabold text-slate-500 mb-1">선생님의 오늘 안내 문구</label>
+              <input id="edit-class-notice" type="text" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
+            </div>
+          </div>
+          <button id="btn-save-info" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold transition">
+            💾 학급 안내 저장하기
+          </button>
+        </div>
+
+        <hr class="border-slate-200">
+
+        <!-- 2. 새 수업 앱 추가 -->
+        <div class="space-y-3">
+          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">➕ 새 수업 웹앱 추가하기</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="new-app-title" class="block text-xs font-extrabold text-slate-500 mb-1">앱 이름 *</label>
+              <input id="new-app-title" type="text" placeholder="예: 3학년 사회 퀴즈" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
+            </div>
+            <div>
+              <label for="new-app-emoji" class="block text-xs font-extrabold text-slate-500 mb-1">아이콘 (이모지)</label>
+              <input id="new-app-emoji" type="text" placeholder="예: 🎯" value="✨" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
+            </div>
+            <div class="sm:col-span-2">
+              <label for="new-app-desc" class="block text-xs font-extrabold text-slate-500 mb-1">학생용 쉬운 설명 *</label>
+              <input id="new-app-desc" type="text" placeholder="예: 우리 고장의 모습을 퀴즈로 재미있게 복습해 보아요!" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
+            </div>
+            <div>
+              <label for="new-app-url" class="block text-xs font-extrabold text-slate-500 mb-1">연결 주소 (HTML 파일명 또는 URL)</label>
+              <input id="new-app-url" type="text" placeholder="예: quiz.html 또는 https://..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
+            </div>
+            <div>
+              <label for="new-app-category" class="block text-xs font-extrabold text-slate-500 mb-1">분류 (카테고리)</label>
+              <select id="new-app-category" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold bg-white">
+                <option value="진로·탐구">진로·탐구</option>
+                <option value="수업 도구">수업 도구</option>
+                <option value="놀이·퀴즈">놀이·퀴즈</option>
+                <option value="학급 소통">학급 소통</option>
+              </select>
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-700 cursor-pointer pt-1">
+            <input id="new-app-featured" type="checkbox" class="w-4 h-4 rounded accent-indigo-600">
+            <span>이 앱을 맨 위 '오늘의 대표 수업 앱'으로 올리기</span>
+          </label>
+          <div>
+            <button id="btn-add-app" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-sm transition">
+              ➕ 목록에 앱 추가하기
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-slate-200">
+
+        <!-- 3. 등록된 앱 목록 관리 (수정 / 순서 이동 / 대표 설정 / 숨기기 / 삭제) -->
+        <div class="space-y-2.5">
+          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">📋 등록된 앱 관리 (수정 · 순서 변경)</h3>
+          <div id="teacher-app-list" class="space-y-2.5">
+            <!-- JS에서 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 모달 푸터 -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-reset-default" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-extrabold transition">
+          🔄 기본값으로 되돌리기
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-copy-full-html" type="button" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition">
+            📋 전체 HTML 복사
+          </button>
+          <button id="btn-download-html" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+            💾 index.html 파일 저장
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 pointer-events-none z-[60] bg-slate-900 text-white px-5 py-3 rounded-full text-sm font-extrabold shadow-xl transition-all duration-300 text-center max-w-[90vw]">
+    알림 메시지
+  </div>
+
+  <!-- =========================================================
+       ★ 학급 앱 설정 데이터 (자동 저장/내보내기 시 이 영역만 안전하게 갱신됩니다) ★
+       ========================================================= -->
+  <script type="application/json" id="launcher-data">
+{
+  "_updatedAt": 1797940100000,
+  "classTitle": "3학년 우리 반 배움 놀이터",
+  "classNotice": "오늘도 즐겁게 배워 보아요! 🦉",
+  "apps": [
+    {
+      "id": "app-1797940072173",
+      "title": "선생님 도감",
+      "desc": "게임하듯이 선생님을 알아봐요.",
+      "emoji": "✨",
+      "category": "놀이·퀴즈",
+      "url": "https://script.google.com/a/macros/genedu.kr/s/AKfycbwfgKpSm3cYNgIW_-H1yVAFkFoxtMbd4M65xbh2KQNaBHVS4ATY7BzHCA3gAxjFY1-Wog/exec",
+      "color": "emerald",
+      "featured": false,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "app-1797928251952",
+      "title": "찰칵 4컷",
+      "desc": "인생 네컷을 만들어봐요.",
+      "emoji": "📸",
+      "category": "수업 도구",
+      "url": "https://finefox-edu.github.io/4cut/",
+      "color": "sky",
+      "featured": true,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "app-1797916554737",
+      "title": "선생님(나) 사용 설명서",
+      "desc": "선생님(나) 사용 설명서를 꼼꼼히 작성해봅시다.",
+      "emoji": "📘",
+      "category": "학급 소통",
+      "url": "https://sites.google.com/genedu.kr/2633/manual",
+      "color": "amber",
+      "featured": false,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "role-model",
+      "title": "나의 꿈과 롤 모델 탐험대",
+      "desc": "지혜 부엉이와 7단계 질문에 답하며 나의 진로 흥미 유형과 24명의 위인 중 닮고 싶은 롤 모델을 찾아보아요!",
+      "emoji": "🦉",
+      "category": "진로·탐구",
+      "url": "https://sites.google.com/genedu.kr/2633/roll-model",
+      "color": "amber",
+      "featured": false,
+      "status": "ready",
+      "hidden": false
+    },
+    {
+      "id": "class-timer",
+      "title": "집중 쏙쏙! 수업 타이머",
+      "desc": "모둠 활동이나 문제 풀기 시간을 알록달록한 시계와 경쾌한 알람 소리로 확인해요.",
+      "emoji": "⏰",
+      "category": "수업 도구",
+      "url": "",
+      "color": "sky",
+      "featured": false,
+      "status": "soon",
+      "hidden": true
+    },
+    {
+      "id": "random-picker",
+      "title": "두근두근 발표 뽑기",
+      "desc": "오늘의 발표 주인공은 누구일까요? 공정하고 재미있는 뽑기 기계로 친구를 뽑아 보아요.",
+      "emoji": "🎲",
+      "category": "수업 도구",
+      "url": "",
+      "color": "violet",
+      "featured": false,
+      "status": "soon",
+      "hidden": true
+    },
+    {
+      "id": "unit-quiz",
+      "title": "도전! 단원 정리 퀴즈",
+      "desc": "이번 주에 배운 국어·사회·과학 내용을 신나는 퀴즈 게임으로 복습해 보아요.",
+      "emoji": "🧩",
+      "category": "놀이·퀴즈",
+      "url": "",
+      "color": "emerald",
+      "featured": false,
+      "status": "soon",
+      "hidden": true
+    },
+    {
+      "id": "group-reward",
+      "title": "반짝반짝 모둠 보상판",
+      "desc": "우리 모둠이 협동하고 배려할 때마다 별 스티커를 모아 멋진 목표를 달성해 보아요!",
+      "emoji": "⭐",
+      "category": "수업 도구",
+      "url": "",
+      "color": "orange",
+      "featured": false,
+      "status": "soon",
+      "hidden": true
+    },
+    {
+      "id": "class-padlet",
+      "title": "우리 반 작품 전시관 (패들렛)",
+      "desc": "롤 모델 카드 사진과 오늘의 멋진 작품을 올려 친구들과 서로 칭찬 댓글을 나누어요.",
+      "emoji": "🖼️",
+      "category": "학급 소통",
+      "url": "",
+      "color": "rose",
+      "featured": false,
+      "status": "soon",
+      "hidden": true
+    }
+  ]
+}
+  </script>
+
+  <!-- =========================================================
+       자바스크립트 영역
+       ========================================================= -->
+  <script>
+    // 초기 깨끗한 HTML 원본 스냅샷 (동적 렌더링 전 DOM 보존용)
+    let baseHtmlSnapshot = '';
+    const DEFAULT_DATA = JSON.parse(document.getElementById('launcher-data').textContent);
+
+    /* ==========================================================
+       1. 색상 테마 맵 (Tailwind 클래스 안전 매핑)
+       ========================================================== */
+    const COLOR_STYLES = {
+      amber:   { border: 'border-amber-200 hover:border-amber-400', bg: 'bg-amber-100', badge: 'bg-amber-100 text-amber-800', btn: 'bg-amber-400 hover:bg-amber-500 text-white' },
+      sky:     { border: 'border-sky-200 hover:border-sky-400',     bg: 'bg-sky-100',   badge: 'bg-sky-100 text-sky-800',     btn: 'bg-sky-500 hover:bg-sky-600 text-white' },
+      emerald: { border: 'border-emerald-200 hover:border-emerald-400', bg: 'bg-emerald-100', badge: 'bg-emerald-100 text-emerald-800', btn: 'bg-emerald-500 hover:bg-emerald-600 text-white' },
+      rose:    { border: 'border-rose-200 hover:border-rose-400',   bg: 'bg-rose-100',  badge: 'bg-rose-100 text-rose-800',   btn: 'bg-rose-500 hover:bg-rose-600 text-white' },
+      violet:  { border: 'border-violet-200 hover:border-violet-400', bg: 'bg-violet-100', badge: 'bg-violet-100 text-violet-800', btn: 'bg-violet-500 hover:bg-violet-600 text-white' },
+      orange:  { border: 'border-orange-200 hover:border-orange-400', bg: 'bg-orange-100', badge: 'bg-orange-100 text-orange-800', btn: 'bg-orange-500 hover:bg-orange-600 text-white' }
+    };
+
+    const CATEGORIES = ['전체', '진로·탐구', '수업 도구', '놀이·퀴즈', '학급 소통'];
+    const STORAGE_KEY = 'class_app_launcher_v1';
+
+    /* ==========================================================
+       2. Web Audio API 효과음 엔진 (외부 음원 불필요)
+       ========================================================== */
+    const SoundFX = {
+      ctx: null,
+      muted: false,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      playClick() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      },
+      playLaunch() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const now = this.ctx.currentTime + i * 0.07;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        });
+      },
+      playBoing() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(480, now + 0.14);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+    };
+
+    /* ==========================================================
+       3. 상태 로드 및 유틸리티
+       ========================================================== */
+    let appState = loadState();
+    let activeCategory = '전체';
+    let editingAppId = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          // 새로 배포된 HTML의 데이터(_updatedAt)가 더 최신이면 새 데이터를 우선 적용
+          if (parsed && Array.isArray(parsed.apps) && (parsed._updatedAt || 0) >= (DEFAULT_DATA._updatedAt || 0)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      try {
+        appState._updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    // 현재 수정 상태가 반영된 완성형 index.html 문자열 생성
+    function buildUpdatedHtml() {
+      appState._updatedAt = Date.now();
+      const safeJson = JSON.stringify(appState, null, 2)
+        .replace(/</g, '\\u003c')
+        .replace(/>/g, '\\u003e');
+      return baseHtmlSnapshot.replace(
+        /(<script type="application\/json" id="launcher-data">)[\s\S]*?(<\/script>)/,
+        (_, openTag, closeTag) => `${openTag}\n${safeJson}\n  ${closeTag}`
+      );
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('translate-y-24', 'opacity-0');
+      el.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-24', 'opacity-0');
+        el.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    /* ==========================================================
+       4. 실시간 시계 (교실 전자칠판 표시용)
+       ========================================================== */
+    function updateClock() {
+      const el = document.getElementById('live-clock');
+      if (!el) return;
+      const now = new Date();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      const d = now.getDate();
+      const day = days[now.getDay()];
+      const hours = now.getHours();
+      const ampm = hours >= 12 ? '오후' : '오전';
+      const h12 = hours % 12 || 12;
+      const min = String(now.getMinutes()).padStart(2, '0');
+      el.textContent = `📅 ${y}년 ${m}월 ${d}일 (${day}) · ${ampm} ${h12}:${min}`;
+    }
+
+    /* ==========================================================
+       5. 화면 렌더링 함수
+       ========================================================== */
+    function renderAll() {
+      // 학급명 & 안내 문구 반영
+      document.getElementById('class-title').textContent = appState.classTitle;
+      document.getElementById('class-notice').textContent = appState.classNotice;
+
+      renderFeatured();
+      renderCategories();
+      renderAppsGrid();
+    }
+
+    // 오늘의 대표 앱 배너 렌더링
+    function renderFeatured() {
+      const container = document.getElementById('featured-section');
+      const visibleApps = appState.apps.filter(a => !a.hidden);
+      const featured = visibleApps.find(a => a.featured) || visibleApps[0];
+
+      if (!featured) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 p-6 sm:p-8 text-white shadow-lg border-4 border-white">
+          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="flex items-start sm:items-center gap-4 sm:gap-6">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/95 flex items-center justify-center text-5xl sm:text-6xl shadow-md shrink-0">
+                ${escapeHTML(featured.emoji)}
+              </div>
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-black mb-2">
+                  ⭐ 오늘 수업할 대표 앱 · ${escapeHTML(featured.category)}
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-1.5 drop-shadow-sm">
+                  ${escapeHTML(featured.title)}
+                </h2>
+                <p class="text-sm sm:text-base font-bold text-amber-50 leading-relaxed max-w-2xl break-keep">
+                  ${escapeHTML(featured.desc)}
+                </p>
+              </div>
+            </div>
+            <button type="button" data-launch-id="${escapeHTML(featured.id)}" class="w-full md:w-auto shrink-0 px-7 py-4 rounded-2xl bg-white hover:bg-amber-50 text-orange-600 font-black text-lg shadow-lg transition transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
+              🚀 바로 시작하기
+            </button>
+          </div>
+        </div>
+      `;
+
+      container.querySelector('[data-launch-id]').addEventListener('click', () => handleLaunchApp(featured));
+    }
+
+    // 카테고리 필터 탭 렌더링
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        const activeClass = isActive
+          ? 'bg-slate-800 text-white border-slate-800 shadow-sm'
+          : 'bg-white text-slate-600 border-slate-200 hover:border-amber-300 hover:bg-amber-50';
+        return `
+          <button type="button" data-cat="${escapeHTML(cat)}" class="px-4 py-2 rounded-2xl border-2 text-sm font-extrabold transition active:scale-95 ${activeClass}">
+            ${escapeHTML(cat)}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.playClick();
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderAppsGrid();
+        });
+      });
+    }
+
+    // 앱 카드 그리드 렌더링
+    function renderAppsGrid() {
+      const grid = document.getElementById('apps-grid');
+      const countBadge = document.getElementById('app-count-badge');
+
+      const filtered = appState.apps.filter(app => {
+        if (app.hidden) return false;
+        if (activeCategory === '전체') return true;
+        return app.category === activeCategory;
+      });
+
+      countBadge.textContent = `총 ${filtered.length}개의 앱`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white/80 border-2 border-dashed border-slate-300 rounded-3xl p-10 text-center">
+            <div class="text-4xl mb-2">🔍</div>
+            <p class="text-base font-extrabold text-slate-500">이 분류에는 아직 등록된 앱이 없어요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => {
+        const style = COLOR_STYLES[app.color] || COLOR_STYLES.amber;
+        const isReady = app.status === 'ready' && app.url && app.url.trim() !== '';
+        const statusBadge = isReady
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-700">● 바로 실행</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-black bg-slate-100 text-slate-500">⏳ 준비 중</span>`;
+
+        return `
+          <article class="group bg-white rounded-3xl border-2 ${style.border} p-5 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between gap-4 hover:-translate-y-1">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="w-16 h-16 rounded-2xl ${style.bg} flex items-center justify-center text-4xl shadow-inner group-hover:scale-105 transition">
+                  ${escapeHTML(app.emoji)}
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                  ${statusBadge}
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${style.badge}">
+                    ${escapeHTML(app.category)}
+                  </span>
+                </div>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-slate-800 mb-1.5 leading-snug">
+                ${escapeHTML(app.title)}
+              </h3>
+              <p class="text-sm font-semibold text-slate-500 leading-relaxed break-keep">
+                ${escapeHTML(app.desc)}
+              </p>
+            </div>
+
+            <button type="button" data-app-id="${escapeHTML(app.id)}" class="w-full py-3 rounded-2xl font-black text-base transition active:scale-95 flex items-center justify-center gap-1.5 ${isReady ? style.btn + ' shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-500'}">
+              ${isReady ? '👉 들어가기' : '🛠️ 곧 만나요'}
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-app-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = appState.apps.find(a => a.id === btn.dataset.appId);
+          if (picked) handleLaunchApp(picked);
+        });
+      });
+    }
+
+    /* ==========================================================
+       6. 앱 실행 처리 (준비 중 안내 모달 / 새 탭 안전 열기)
+       ========================================================== */
+    function handleLaunchApp(app) {
+      const hasUrl = app.url && app.url.trim() !== '';
+      if (app.status !== 'ready' || !hasUrl) {
+        SoundFX.playBoing();
+        openInfoModal(
+          app.emoji || '🛠️',
+          `'${app.title}' 앱은 준비 중이에요!`,
+          '선생님이 곧 멋지게 완성해서 열어 줄 거예요. 다른 재미있는 앱을 먼저 둘러볼까요?'
+        );
+        return;
+      }
+
+      SoundFX.playLaunch();
+      // 구글 사이트 iframe 안에서도 막히지 않도록 새 탭 또는 현재 창에서 안전하게 이동
+      const url = app.url.trim();
+      const isExternal = /^https?:\/\//i.test(url);
+      if (isExternal || window.self !== window.top) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = url;
+      }
+    }
+
+    /* ==========================================================
+       7. 공용 안내 모달 제어
+       ========================================================== */
+    const infoModal = document.getElementById('info-modal');
+    function openInfoModal(emoji, title, desc) {
+      document.getElementById('info-modal-emoji').textContent = emoji;
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-desc').textContent = desc;
+      infoModal.classList.remove('hidden');
+      infoModal.classList.add('flex');
+    }
+
+    function closeInfoModal() {
+      infoModal.classList.add('hidden');
+      infoModal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-close-info').addEventListener('click', () => {
+      SoundFX.playClick();
+      closeInfoModal();
+    });
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) closeInfoModal();
+    });
+
+    /* ==========================================================
+       8. 선생님 관리 모달 제어
+       ========================================================== */
+    const teacherModal = document.getElementById('teacher-modal');
+
+    function openTeacherModal() {
+      editingAppId = null;
+      document.getElementById('edit-class-title').value = appState.classTitle;
+      document.getElementById('edit-class-notice').value = appState.classNotice;
+      renderTeacherAppList();
+      teacherModal.classList.remove('hidden');
+      teacherModal.classList.add('flex');
+    }
+
+    function closeTeacherModal() {
+      editingAppId = null;
+      teacherModal.classList.add('hidden');
+      teacherModal.classList.remove('flex');
+    }
+
+    const COLOR_LABELS = {
+      amber: '노랑',
+      sky: '하늘',
+      emerald: '민트',
+      rose: '분홍',
+      violet: '보라',
+      orange: '주황'
+    };
+
+    function renderTeacherAppList() {
+      const listEl = document.getElementById('teacher-app-list');
+      listEl.innerHTML = appState.apps.map((app, index) => {
+        const isEditing = editingAppId === app.id;
+        return `
+        <div class="p-3.5 rounded-2xl border-2 transition ${isEditing ? 'border-indigo-400 bg-indigo-50/40' : 'border-slate-200'} ${app.hidden && !isEditing ? 'bg-slate-100 opacity-65' : 'bg-white'} space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl">${escapeHTML(app.emoji)}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-black text-slate-800 truncate">
+                  ${escapeHTML(app.title)}
+                  ${app.featured ? '<span class="ml-1 text-xs text-amber-600">★대표</span>' : ''}
+                  ${app.hidden ? '<span class="ml-1 text-xs text-slate-400">(숨김)</span>' : ''}
+                </div>
+                <div class="text-xs font-semibold text-slate-400 truncate">
+                  ${escapeHTML(app.category)} · ${app.url ? escapeHTML(app.url) : '연결 주소 없음 (준비 중)'}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <button type="button" data-action="move-up" data-id="${escapeHTML(app.id)}" ${index === 0 ? 'disabled' : ''} title="위로 이동" class="px-2 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 disabled:opacity-35">
+                ⬆️
+              </button>
+              <button type="button" data-action="move-down" data-id="${escapeHTML(app.id)}" ${index === appState.apps.length - 1 ? 'disabled' : ''} title="아래로 이동" class="px-2 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 disabled:opacity-35">
+                ⬇️
+              </button>
+              <button type="button" data-action="edit" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border ${isEditing ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'}">
+                ✏️ 수정
+              </button>
+              <button type="button" data-action="feature" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border ${app.featured ? 'bg-amber-400 text-white border-amber-400' : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'}">
+                ⭐ 대표
+              </button>
+              <button type="button" data-action="toggle-hide" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+                ${app.hidden ? '👁️ 보이기' : '🙈 숨기기'}
+              </button>
+              <button type="button" data-action="delete" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100">
+                🗑️ 삭제
+              </button>
+            </div>
+          </div>
+
+          ${isEditing ? `
+          <!-- 등록된 앱 상세 수정 폼 -->
+          <div class="pt-3 border-t border-indigo-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">앱 이름 *</label>
+              <input type="text" data-edit-field="title" value="${escapeHTML(app.title)}" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">아이콘 (이모지)</label>
+              <input type="text" data-edit-field="emoji" value="${escapeHTML(app.emoji)}" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">학생용 쉬운 설명 *</label>
+              <input type="text" data-edit-field="desc" value="${escapeHTML(app.desc)}" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">연결 주소 (URL 또는 HTML 파일명 · 비우면 '준비 중')</label>
+              <input type="text" data-edit-field="url" value="${escapeHTML(app.url || '')}" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">분류 (카테고리)</label>
+              <select data-edit-field="category" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
+                ${CATEGORIES.filter(c => c !== '전체').map(c => `<option value="${c}" ${app.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">카드 색상</label>
+              <select data-edit-field="color" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
+                ${Object.entries(COLOR_LABELS).map(([k, lbl]) => `<option value="${k}" ${app.color === k ? 'selected' : ''}>${lbl}</option>`).join('')}
+              </select>
+            </div>
+            <div class="sm:col-span-2 flex justify-end gap-2 pt-1">
+              <button type="button" data-action="cancel-edit" data-id="${escapeHTML(app.id)}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-extrabold hover:bg-slate-50">
+                취소
+              </button>
+              <button type="button" data-action="save-edit" data-id="${escapeHTML(app.id)}" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">
+                💾 수정 내용 저장
+              </button>
+            </div>
+          </div>
+          ` : ''}
+        </div>
+      `;
+      }).join('');
+
+      listEl.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          SoundFX.playClick();
+          const id = btn.dataset.id;
+          const action = btn.dataset.action;
+          const idx = appState.apps.findIndex(a => a.id === id);
+
+          if (action === 'edit') {
+            editingAppId = (editingAppId === id) ? null : id;
+            renderTeacherAppList();
+            return;
+          } else if (action === 'cancel-edit') {
+            editingAppId = null;
+            renderTeacherAppList();
+            return;
+          } else if (action === 'save-edit' && idx >= 0) {
+            const card = btn.closest('div.p-3\\.5');
+            const newTitle = card.querySelector('[data-edit-field="title"]').value.trim();
+            const newEmoji = card.querySelector('[data-edit-field="emoji"]').value.trim() || '✨';
+            const newDesc = card.querySelector('[data-edit-field="desc"]').value.trim();
+            const newUrl = card.querySelector('[data-edit-field="url"]').value.trim();
+            const newCat = card.querySelector('[data-edit-field="category"]').value;
+            const newColor = card.querySelector('[data-edit-field="color"]').value;
+
+            if (!newTitle || !newDesc) {
+              showToast('⚠️ 앱 이름과 설명을 입력해 주세요!');
+              return;
+            }
+            const target = appState.apps[idx];
+            target.title = newTitle;
+            target.emoji = newEmoji;
+            target.desc = newDesc;
+            target.url = newUrl;
+            target.category = newCat;
+            target.color = newColor;
+            target.status = newUrl ? 'ready' : 'soon';
+            editingAppId = null;
+            showToast('✅ 앱 정보를 수정했어요!');
+          } else if (action === 'move-up' && idx > 0) {
+            [appState.apps[idx - 1], appState.apps[idx]] = [appState.apps[idx], appState.apps[idx - 1]];
+            showToast('⬆️ 앱 순서를 위로 올렸어요!');
+          } else if (action === 'move-down' && idx >= 0 && idx < appState.apps.length - 1) {
+            [appState.apps[idx + 1], appState.apps[idx]] = [appState.apps[idx], appState.apps[idx + 1]];
+            showToast('⬇️ 앱 순서를 아래로 내렸어요!');
+          } else if (action === 'feature') {
+            appState.apps.forEach(a => { a.featured = (a.id === id); });
+            showToast('⭐ 오늘의 대표 수업 앱을 변경했어요!');
+          } else if (action === 'toggle-hide' && idx >= 0) {
+            appState.apps[idx].hidden = !appState.apps[idx].hidden;
+            showToast('👁️ 앱 표시 상태를 변경했어요!');
+          } else if (action === 'delete') {
+            appState.apps = appState.apps.filter(a => a.id !== id);
+            if (editingAppId === id) editingAppId = null;
+            showToast('🗑️ 목록에서 앱을 삭제했어요!');
+          }
+          saveState();
+          renderAll();
+          renderTeacherAppList();
+        });
+      });
+    }
+
+    document.getElementById('btn-teacher-mode').addEventListener('click', () => {
+      SoundFX.playClick();
+      openTeacherModal();
+    });
+    document.getElementById('btn-close-teacher').addEventListener('click', () => {
+      SoundFX.playClick();
+      closeTeacherModal();
+    });
+    teacherModal.addEventListener('click', (e) => {
+      if (e.target === teacherModal) closeTeacherModal();
+    });
+
+    // 학급 정보 저장
+    document.getElementById('btn-save-info').addEventListener('click', () => {
+      SoundFX.playClick();
+      const title = document.getElementById('edit-class-title').value.trim();
+      const notice = document.getElementById('edit-class-notice').value.trim();
+      if (title) appState.classTitle = title;
+      if (notice) appState.classNotice = notice;
+      saveState();
+      renderAll();
+      showToast('💾 학급 이름과 오늘 안내를 저장했어요!');
+    });
+
+    // 새 앱 추가
+    document.getElementById('btn-add-app').addEventListener('click', () => {
+      SoundFX.playClick();
+      const title = document.getElementById('new-app-title').value.trim();
+      const emoji = document.getElementById('new-app-emoji').value.trim() || '✨';
+      const desc = document.getElementById('new-app-desc').value.trim();
+      const url = document.getElementById('new-app-url').value.trim();
+      const category = document.getElementById('new-app-category').value;
+      const featured = document.getElementById('new-app-featured').checked;
+
+      if (!title || !desc) {
+        showToast('⚠️ 앱 이름과 학생용 쉬운 설명을 입력해 주세요!');
+        return;
+      }
+
+      if (featured) {
+        appState.apps.forEach(a => { a.featured = false; });
+      }
+
+      const colors = Object.keys(COLOR_STYLES);
+      const randomColor = colors[appState.apps.length % colors.length];
+
+      appState.apps.unshift({
+        id: 'app-' + Date.now(),
+        title,
+        desc,
+        emoji,
+        category,
+        url,
+        color: randomColor,
+        featured,
+        status: url ? 'ready' : 'soon',
+        hidden: false
+      });
+
+      // 입력창 초기화
+      document.getElementById('new-app-title').value = '';
+      document.getElementById('new-app-desc').value = '';
+      document.getElementById('new-app-url').value = '';
+      document.getElementById('new-app-featured').checked = false;
+
+      saveState();
+      renderAll();
+      renderTeacherAppList();
+      showToast('🎉 새 수업 앱이 목록에 추가되었어요!');
+    });
+
+    // 기본 템플릿으로 초기화
+    document.getElementById('btn-reset-default').addEventListener('click', () => {
+      SoundFX.playClick();
+      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      renderAll();
+      openTeacherModal();
+      showToast('🔄 이 파일에 저장된 기본값으로 되돌렸어요!');
+    });
+
+    // 방법 1: 완성된 index.html 파일 바로 다운로드 (GitHub Pages·Netlify용, 코드 편집 불필요!)
+    document.getElementById('btn-download-html').addEventListener('click', () => {
+      SoundFX.playLaunch();
+      const fullHtml = buildUpdatedHtml();
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      showToast('💾 완성된 index.html 파일이 저장되었어요! GitHub에 그대로 올려주세요.');
+    });
+
+    // 방법 2: 전체 HTML 코드 한 번에 복사 (구글 사이트 Ctrl+A -> Ctrl+V 용)
+    document.getElementById('btn-copy-full-html').addEventListener('click', () => {
+      SoundFX.playClick();
+      const fullHtml = buildUpdatedHtml();
+      const textarea = document.createElement('textarea');
+      textarea.value = fullHtml;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 전체 HTML 코드가 복사되었어요! 구글 사이트에 Ctrl+A 후 Ctrl+V 하세요.');
+      } catch (e) {
+        showToast('⚠️ 복사에 실패했어요. [index.html 파일 저장] 버튼을 이용해 주세요.');
+      }
+      document.body.removeChild(textarea);
+    });
+
+    /* ==========================================================
+       9. 헤더 버튼 (소리 토글 & 전체화면)
+       ========================================================== */
+    const btnSound = document.getElementById('btn-sound');
+    btnSound.addEventListener('click', () => {
+      SoundFX.muted = !SoundFX.muted;
+      btnSound.textContent = SoundFX.muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐';
+      if (!SoundFX.muted) SoundFX.playClick();
+    });
+
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    btnFullscreen.addEventListener('click', () => {
+      SoundFX.playClick();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {
+          showToast('💡 구글 사이트 화면에서는 브라우저 확대 기능을 이용해 주세요!');
+        });
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      btnFullscreen.textContent = document.fullscreenElement ? '🗗 창 모드' : '🖥️ 전체화면';
+    });
+
+    /* ==========================================================
+       10. 초기화 실행
+       ========================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      // 동적 UI를 그리기 전 깨끗한 HTML 원본을 스냅샷으로 보존
+      baseHtmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      updateClock();
+      setInterval(updateClock, 1000 * 15);
+      renderAll();
+    });
+  </script>
+</body>
+</html>
