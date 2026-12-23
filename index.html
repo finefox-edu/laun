@@ -218,7 +218,7 @@
             Apps Script 웹 앱 주소를 한 번만 연결해 <code>index.html</code>을 저장해 두면, 이후에는 <strong>[☁️ 구글 시트에 실시간 반영]</strong> 버튼(또는 시트 직접 수정)만으로 모든 학생 화면이 즉시 바뀝니다!
           </p>
           <div class="flex flex-col sm:flex-row gap-2">
-            <input id="edit-sync-url" type="url" placeholder="https://script.google.com/macros/s/AKfycbwh3YqdFTk1UaHtYxKViu4JAOMSUwAv5U8fLfcxCjv8ky0xKU2vFvAg0lmznjq-s1241Q/exec" class="flex-1 px-3.5 py-2 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 outline-none text-xs sm:text-sm font-bold bg-white">
+            <input id="edit-sync-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 outline-none text-xs sm:text-sm font-bold bg-white">
             <button id="btn-save-sync-url" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shrink-0">
               🔗 연결 & 불러오기
             </button>
@@ -364,8 +364,8 @@
        ========================================================= -->
   <script type="application/json" id="launcher-data">
 {
-  "_updatedAt": 1797940200000,
-  "syncUrl": "",
+  "_updatedAt": 1798020300000,
+  "syncUrl": "https://script.google.com/macros/s/AKfycbwh3YqdFTk1UaHtYxKViu4JAOMSUwAv5U8fLfcxCjv8ky0xKU2vFvAg0lmznjq-s1241Q/exec",
   "classTitle": "3학년 우리 반 배움 놀이터",
   "classNotice": "오늘도 즐겁게 배워 보아요! 🦉",
   "quickLinks": [
@@ -641,6 +641,9 @@
           if (parsed && Array.isArray(parsed.apps) && (parsed._updatedAt || 0) >= (DEFAULT_DATA._updatedAt || 0)) {
             if (!Array.isArray(parsed.quickLinks)) {
               parsed.quickLinks = JSON.parse(JSON.stringify(DEFAULT_DATA.quickLinks || []));
+            }
+            if (!parsed.syncUrl && DEFAULT_DATA.syncUrl) {
+              parsed.syncUrl = DEFAULT_DATA.syncUrl;
             }
             return parsed;
           }
