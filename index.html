@@ -2,366 +2,327 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>우리 반 배움 놀이터 - 학급 앱 런처</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans KR -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>우리 반 배움 놀이터-앱 런처</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20400%22%20role%3D%22img%22%20aria-label%3D%22%EC%8A%AC%EA%B8%B0%20%EC%97%AC%EC%9A%B0%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23D5F5F1%22/%3E%3Cg%20transform%3D%22translate%28200%20206%29%20scale%281.12%29%20translate%28-200%20-157%29%22%3E%3Cpath%20d%3D%22M92%20158C78%20108%2082%2058%20100%2040C104%2036%20109%2036%20114%2039C144%2056%20170%2082%20184%20108Z%22%20fill%3D%22%23FF9F1C%22/%3E%3Cpath%20d%3D%22M85%2098C86%2072%2091%2049%20100%2040C104%2036%20109%2036%20114%2039C125%2045%20135%2053%20145%2062C126%2068%20104%2078%2085%2098Z%22%20fill%3D%22%237A3B1B%22%20stroke%3D%22%237A3B1B%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M106%20140C99%20113%20101%2095%20107%2083C128%2088%20145%20101%20157%20116Z%22%20fill%3D%22%23FFF4DF%22/%3E%3Cg%20transform%3D%22matrix%28-1%200%200%201%20400%200%29%22%3E%3Cpath%20d%3D%22M92%20158C78%20108%2082%2058%20100%2040C104%2036%20109%2036%20114%2039C144%2056%20170%2082%20184%20108Z%22%20fill%3D%22%23FF9F1C%22/%3E%3Cpath%20d%3D%22M85%2098C86%2072%2091%2049%20100%2040C104%2036%20109%2036%20114%2039C125%2045%20135%2053%20145%2062C126%2068%20104%2078%2085%2098Z%22%20fill%3D%22%237A3B1B%22%20stroke%3D%22%237A3B1B%22%20stroke-width%3D%222.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M106%20140C99%20113%20101%2095%20107%2083C128%2088%20145%20101%20157%20116Z%22%20fill%3D%22%23FFF4DF%22/%3E%3C/g%3E%3Cpath%20d%3D%22M200%2088C268%2088%20316%20130%20326%20186C330%20208%20312%20236%20282%20251C258%20263%20229%20268%20200%20268C171%20268%20142%20263%20118%20251C88%20236%2070%20208%2074%20186C84%20130%20132%2088%20200%2088Z%22%20fill%3D%22%23FF9F1C%22%20stroke%3D%22%23FF9F1C%22%20stroke-width%3D%227%22/%3E%3Cpath%20d%3D%22M74%20190C98%20176%20128%20186%20150%20202C168%20215%20184%20208%20200%20208C216%20208%20232%20215%20250%20202C272%20186%20302%20176%20326%20190C326%20211%20309%20237%20282%20251C258%20263%20229%20268%20200%20268C171%20268%20142%20263%20118%20251C91%20237%2074%20211%2074%20190Z%22%20fill%3D%22%23FFF4DF%22/%3E%3Cpath%20d%3D%22M133%20122C126%20104%20136%2084%20156%2078C150%2070%20152%2062%20158%2056C164%2066%20174%2070%20184%2070C182%2058%20188%2046%20200%2040C200%2054%20208%2062%20220%2066C226%2058%20236%2056%20246%2058C240%2064%20240%2072%20246%2078C264%2086%20274%20104%20268%20122C262%20116%20254%20113%20246%20113C248%20121%20246%20128%20241%20134C233%20122%20220%20115%20206%20114C196%20128%20178%20137%20158%20138C163%20132%20165%20126%20165%20120C152%20116%20142%20117%20133%20122Z%22%20fill%3D%22%23F7F9FB%22%20stroke%3D%22%23C3CBD6%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M200%2054C188%2068%20184%2084%20188%20102M222%2074C212%2082%20208%2092%20209%20104M160%2088C156%2094%20154%20100%20155%20107M244%2088C248%2094%20249%2099%20248%20105M176%2086C172%2096%20172%20106%20176%20118%22%20fill%3D%22none%22%20stroke%3D%22%23AEB8C6%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cellipse%20cx%3D%22106%22%20cy%3D%22225%22%20rx%3D%2215%22%20ry%3D%2210%22%20fill%3D%22%23FF8F7A%22%20opacity%3D%22.55%22/%3E%3Cellipse%20cx%3D%22294%22%20cy%3D%22225%22%20rx%3D%2215%22%20ry%3D%2210%22%20fill%3D%22%23FF8F7A%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%22148%22%20cy%3D%22183%22%20r%3D%2235%22%20fill%3D%22%23fff%22%20opacity%3D%22.38%22/%3E%3Ccircle%20cx%3D%22252%22%20cy%3D%22183%22%20r%3D%2235%22%20fill%3D%22%23fff%22%20opacity%3D%22.38%22/%3E%3Cellipse%20cx%3D%22148%22%20cy%3D%22182%22%20rx%3D%2213%22%20ry%3D%2216%22%20fill%3D%22%23222538%22/%3E%3Ccircle%20cx%3D%22152%22%20cy%3D%22175%22%20r%3D%225%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22143%22%20cy%3D%22188%22%20r%3D%222.5%22%20fill%3D%22%23fff%22/%3E%3Cellipse%20cx%3D%22252%22%20cy%3D%22182%22%20rx%3D%2213%22%20ry%3D%2216%22%20fill%3D%22%23222538%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22175%22%20r%3D%225%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22247%22%20cy%3D%22188%22%20r%3D%222.5%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M112%20178L80%20170M288%20178L320%20170%22%20stroke%3D%22%233B4A6B%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M182%20178Q200%20167%20218%20178%22%20fill%3D%22none%22%20stroke%3D%22%233B4A6B%22%20stroke-width%3D%226.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22148%22%20cy%3D%22183%22%20r%3D%2235%22%20fill%3D%22none%22%20stroke%3D%22%233B4A6B%22%20stroke-width%3D%226.5%22/%3E%3Ccircle%20cx%3D%22252%22%20cy%3D%22183%22%20r%3D%2235%22%20fill%3D%22none%22%20stroke%3D%22%233B4A6B%22%20stroke-width%3D%226.5%22/%3E%3Cpath%20d%3D%22M184%20207C184%20200%20191%20198%20200%20198C209%20198%20216%20200%20216%20207C216%20214%20207%20221%20200%20221C193%20221%20184%20214%20184%20207Z%22%20fill%3D%22%23222538%22/%3E%3Cpath%20d%3D%22M200%20220V228M181%20229Q191%20241%20200%20229Q209%20241%20219%20229%22%20fill%3D%22none%22%20stroke%3D%22%23222538%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans KR"', '"Inter"', '"Apple SD Gothic Neo"', '"Malgun Gothic"', 'sans-serif'],
-          },
-          keyframes: {
-            floatSlow: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-6px)' },
-            },
-            popIn: {
-              '0%': { opacity: '0', transform: 'scale(0.95) translateY(8px)' },
-              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
-            }
-          },
-          animation: {
-            floatSlow: 'floatSlow 3.2s ease-in-out infinite',
-            popIn: 'popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
-          }
-        }
-      }
-    };
+    // 화면이 그려지기 전에 밝기를 정해 번쩍임을 막음
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('ff_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
   </script>
+  <style>
+    /* ===== 배움 놀이터 공통 디자인 (모든 앱이 함께 쓰는 색·글꼴·버튼) ===== */
+    :root {
+      --bg: #FFFBF0; --card: #FFFFFF; --soft: #F6F1E4; --line: #E6DFCF;
+      --text: #222538; --muted: #5A6072;
+      --main: #FF9F1C; --main-press: #F28C00; --on-main: #222538; --main-soft: #FFF0D6; --main-text: #8F4B00;
+      --mint: #0B7A70; --mint-soft: #DDF5F1;
+      --danger: #B4232F; --danger-soft: #FDE8E8;
+      --tile-amber: #FFE9BF; --tile-sky: #D6ECFC; --tile-emerald: #D3F3E6; --tile-rose: #FDDDE3; --tile-violet: #E7DFFB; --tile-orange: #FFDFC7;
+      --shadow: 0 2px 10px rgba(80, 60, 20, .07);
+      --r-lg: 24px; --r-md: 16px; --r-sm: 12px;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #141824; --card: #1E2433; --soft: #283044; --line: #3A435A;
+      --text: #F3F5FA; --muted: #B7C0D1;
+      --main: #FFAE3D; --main-press: #FFC06A; --on-main: #1B1E2C; --main-soft: #3B2E1B; --main-text: #FFCB85;
+      --mint: #6FE0D3; --mint-soft: #173B3A;
+      --danger: #FF9AA2; --danger-soft: #43232B;
+      --tile-amber: #4A3A1C; --tile-sky: #1F3B52; --tile-emerald: #1D4238; --tile-rose: #4B2833; --tile-violet: #37305A; --tile-orange: #4D3222;
+      --shadow: none;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--bg); color: var(--text); font: 500 17px/1.6 Pretendard, "Pretendard Variable", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    h1, h2, h3 { line-height: 1.35; font-weight: 800; letter-spacing: -.02em; }
+    :focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 18px; border-radius: var(--r-md); border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 16px; transition: background .15s, transform .1s; }
+    .btn:hover:not(:disabled) { background: var(--soft); }
+    .btn:active:not(:disabled) { transform: scale(.98); }
+    .btn-main { background: var(--main); border-color: var(--main); color: var(--on-main); }
+    .btn-main:hover:not(:disabled) { background: var(--main-press); border-color: var(--main-press); }
+    .btn-danger { color: var(--danger); }
+    .btn-sm { min-height: 40px; padding: 5px 12px; font-size: 15px; border-radius: var(--r-sm); }
+    .ico { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow); }
+    .field { display: block; font-size: 15px; font-weight: 700; color: var(--muted); }
+    .field input, .field select, .input { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--text); font-size: 16px; font-weight: 600; }
+    .field input:focus, .field select:focus, .input:focus { outline: 3px solid var(--main); outline-offset: 0; border-color: transparent; }
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 99px; font-size: 14px; font-weight: 700; background: var(--soft); color: var(--muted); white-space: nowrap; }
+    .badge-main { background: var(--main-soft); color: var(--main-text); }
+    .badge-mint { background: var(--mint-soft); color: var(--mint); }
+    .muted { color: var(--muted); }
+    .small { font-size: 15px; }
+    .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(15, 18, 30, .6); }
+    .modal.is-open { display: flex; }
+    .dialog { width: 100%; max-width: 420px; max-height: 92dvh; padding: 26px 24px; overflow-y: auto; text-align: center; }
+    #toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 90px); opacity: 0; pointer-events: none; width: max-content; max-width: 92vw; padding: 12px 22px; border-radius: 99px; background: #222538; color: #fff; border: 1.5px solid #4A5170; font-weight: 700; text-align: center; transition: transform .25s, opacity .25s; }
+    #toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+    /* ===== 런처 화면 ===== */
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 16px 20px 40px; }
+    .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .logo { width: 60px; height: 60px; border-radius: 18px; background: var(--mint-soft); padding: 5px; flex: none; }
+    .logo svg, .fox svg { display: block; width: 100%; height: 100%; }
+    .top-title { flex: 1 1 240px; min-width: 0; }
+    .top-title h1 { font-size: clamp(21px, 3.4vw, 28px); }
+    .tools { display: flex; gap: 8px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    @media (min-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+    .notice { display: flex; align-items: center; gap: 6px; padding: 14px 18px 14px 10px; }
+    .notice .fox { width: clamp(104px, 15vw, 146px); flex: none; }
+    .bubble { position: relative; flex: 1; min-width: 0; padding: 12px 16px; border-radius: 18px; background: var(--main-soft); }
+    .bubble::before { content: ""; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-left: 0; border-right-color: var(--main-soft); }
+    .bubble h2 { font-size: 15px; color: var(--main-text); }
+    .bubble p { font-size: 18px; font-weight: 700; line-height: 1.5; }
+    .today { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 20px; border-color: var(--main); border-width: 2.5px; }
+    .today-info { display: flex; align-items: center; gap: 16px; }
+    .today h2 { font-size: clamp(22px, 3.4vw, 28px); margin-top: 4px; }
+    .today .btn { width: 100%; min-height: 56px; font-size: 19px; }
+    .tile { width: 68px; height: 68px; border-radius: 20px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 36px; line-height: 1; }
+    .today .tile { width: 88px; height: 88px; font-size: 48px; border-radius: 24px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 30px 0 12px; }
+    .section-head h2 { font-size: 21px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab { min-height: 46px; padding: 6px 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--card); font-size: 16px; font-weight: 700; }
+    .tab[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; }
+    .app { display: flex; gap: 14px; align-items: flex-start; width: 100%; padding: 16px; text-align: left; transition: border-color .15s, transform .15s; }
+    .app:hover { border-color: var(--main); transform: translateY(-2px); }
+    .app h3 { font-size: 19px; }
+    .app p { font-size: 16px; line-height: 1.5; color: var(--muted); margin-top: 2px; }
+    .app .badge { margin-top: 8px; }
+    .app.is-soon .tile { filter: grayscale(.8); opacity: .7; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .links .btn { min-height: 54px; }
+    .links .emoji { font-size: 22px; line-height: 1; }
+    .empty { grid-column: 1 / -1; padding: 34px 16px; text-align: center; }
+    footer { margin-top: 38px; text-align: center; color: var(--muted); font-size: 15px; }
+    footer button { min-height: 44px; padding: 4px 14px; margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--muted); border-radius: var(--r-sm); }
+    footer button:hover { background: var(--soft); }
+    .dialog .fox { width: 150px; margin: 0 auto 6px; }
+    .dialog h2 { font-size: 22px; }
+    .dialog p { margin: 8px 0 18px; }
+    .row { display: flex; gap: 10px; }
+    .row > .btn { flex: 1; }
+
+    /* ===== 선생님 관리 ===== */
+    .panel { width: 100%; max-width: 820px; height: min(92dvh, 860px); display: flex; flex-direction: column; overflow: hidden; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px 10px; }
+    .panel-head h2 { font-size: 20px; }
+    .panel-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 18px; padding: 4px; border-radius: var(--r-md); background: var(--soft); }
+    .panel-tabs button { min-height: 44px; border-radius: var(--r-sm); font-size: 15px; font-weight: 700; color: var(--muted); }
+    .panel-tabs button[aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, .14); }
+    .panel-body { flex: 1; min-height: 0; overflow-y: auto; padding: 18px; }
+    .panel-body section > * + * { margin-top: 14px; }
+    .panel-body h3 { font-size: 18px; }
+    .panel-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-top: 1.5px solid var(--line); }
+    #save-state { flex: 1 1 200px; font-size: 15px; font-weight: 700; line-height: 1.45; }
+    #save-state.is-dirty { color: var(--danger); }
+    #save-state.is-saved { color: var(--mint); }
+    .box { padding: 16px; border-radius: var(--r-md); border: 1.5px solid var(--line); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+    .wide { grid-column: 1 / -1; }
+    .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 16px; cursor: pointer; }
+    .check input { width: 22px; height: 22px; accent-color: var(--main); }
+    .item { padding: 12px 14px; border: 1.5px solid var(--line); border-radius: var(--r-md); }
+    .item + .item { margin-top: 10px; }
+    .item.is-hidden { background: var(--soft); }
+    .item.is-editing { border-color: var(--main); border-width: 2.5px; }
+    .item-top { display: flex; align-items: center; gap: 10px; }
+    .item-top .emoji { font-size: 26px; line-height: 1; }
+    .item-name { font-weight: 800; }
+    .item-url { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item-warn { font-size: 14px; color: var(--main-text); background: var(--main-soft); border-radius: 10px; padding: 6px 10px; margin-top: 8px; line-height: 1.5; }
+    .item-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .item-form { margin-top: 12px; padding-top: 12px; border-top: 1.5px solid var(--line); }
+    .form-end { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    @media (max-width: 560px) {
+      .wrap { padding: 12px 14px 32px; }
+      .top { gap: 10px; } .logo { width: 52px; height: 52px; } .top-title { flex-basis: calc(100% - 70px); }
+      .tools { width: 100%; } .tools .btn { flex: 1; padding: 6px 8px; font-size: 15px; }
+      .today { padding: 16px; } .today .tile { width: 72px; height: 72px; font-size: 40px; }
+      .modal { padding: 8px; } .panel-body { padding: 14px; } .panel-tabs { margin: 0 12px; }
+      .panel-foot .btn { width: 100%; }
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-amber-50 via-sky-50 to-emerald-50 text-slate-800 font-sans antialiased selection:bg-amber-200">
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+  </svg>
 
-  <!-- =========================================================
-       상단 헤더 영역 (학급명, 시계, 소리/전체화면)
-       ========================================================= -->
-  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3">
-    <div class="bg-white/90 backdrop-blur-md border-2 border-amber-200 rounded-3xl shadow-md px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-      <!-- 학급 로고 및 제목 (🏫 아이콘을 빠르게 5번 누르면 선생님 관리 비밀 문이 열립니다) -->
-      <div class="flex items-center gap-3">
-        <button id="secret-logo-btn" type="button" title="우리 반 배움 놀이터" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center text-2xl sm:text-3xl shadow-sm animate-floatSlow cursor-pointer select-none active:scale-90 transition">
-          🏫
-        </button>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 id="class-title" class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
-              3학년 우리 반 배움 놀이터
-            </h1>
-            <span id="sync-status-badge" class="hidden text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-              ☁️ 실시간 연동
-            </span>
+  <div class="wrap">
+    <header class="top">
+      <!-- 여우 그림을 2.5초 안에 5번 누르면 선생님 암호 창이 열립니다 -->
+      <button id="secret-logo-btn" type="button" class="logo" aria-label="슬기 여우" data-fox="face"></button>
+      <div class="top-title">
+        <h1 id="class-title">3학년 우리 반 배움 놀이터</h1>
+        <p id="live-clock" class="muted small"></p>
+      </div>
+      <div class="tools">
+        <button id="btn-sound" type="button" class="btn"></button>
+        <button id="btn-theme" type="button" class="btn"></button>
+        <button id="btn-fullscreen" type="button" class="btn"><svg class="ico"><use href="#i-full"/></svg><span>전체 화면</span></button>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <section class="card notice" aria-labelledby="notice-head">
+          <div class="fox" data-fox="hello"></div>
+          <div class="bubble">
+            <h2 id="notice-head">선생님의 오늘 안내</h2>
+            <p id="class-notice"></p>
           </div>
-          <p id="live-clock" class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
-            날짜와 시간을 불러오는 중...
-          </p>
-        </div>
+        </section>
+        <section id="featured-section" class="card today"></section>
       </div>
 
-      <!-- 교실 제어 버튼 (학생 오작동 방지를 위해 선생님 관리 버튼은 숨김 처리됨) -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btn-sound" type="button" class="px-3.5 py-2.5 rounded-2xl bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-300 text-sm font-extrabold text-slate-700 transition active:scale-95 flex items-center gap-1.5">
-          🔊 소리 켜짐
-        </button>
-        <button id="btn-fullscreen" type="button" class="px-3.5 py-2.5 rounded-2xl bg-slate-50 hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-300 text-sm font-extrabold text-slate-700 transition active:scale-95 flex items-center gap-1.5">
-          🖥️ 전체화면
-        </button>
+      <div class="section-head">
+        <h2>우리 반 앱 <span id="app-count-badge" class="badge"></span></h2>
+        <div id="category-tabs" class="tabs" role="group" aria-label="앱 종류 고르기"></div>
       </div>
-    </div>
-  </header>
+      <section id="apps-grid" class="apps"></section>
 
-  <!-- =========================================================
-       메인 콘텐츠 영역
-       ========================================================= -->
-  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-14 space-y-5">
+      <section id="quick-links-section">
+        <div class="section-head"><h2>자주 가는 배움터</h2><span class="muted small">누르면 새 창으로 열려요</span></div>
+        <div id="quick-links-grid" class="links"></div>
+      </section>
+    </main>
 
-    <!-- 1. 선생님의 오늘 한마디 (알림판) -->
-    <section class="bg-white/95 border-2 border-sky-200 rounded-3xl px-5 py-4 shadow-sm flex items-center gap-3.5">
-      <div class="w-11 h-11 rounded-2xl bg-sky-100 flex items-center justify-center text-2xl shrink-0">
-        📢
-      </div>
-      <div class="flex-1 min-w-0">
-        <span class="inline-block text-xs font-black text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full mb-1">
-          선생님의 오늘 안내
-        </span>
-        <p id="class-notice" class="text-sm sm:text-base font-bold text-slate-700 leading-snug break-keep">
-          오늘도 즐겁게 배워 보아요! 🦉
-        </p>
-      </div>
-    </section>
+    <footer>
+      <p>이 화면을 태블릿 홈 화면에 추가하면 더 빨리 들어올 수 있어요.</p>
+      <button id="btn-footer-teacher" type="button">선생님 관리</button>
+    </footer>
+  </div>
 
-    <!-- 1-2. 자주 가는 배움터 (미니북, 팅커벨, 타자연습, ZEP 퀴즈, 패들렛 바로가기) -->
-    <section id="quick-links-section" class="bg-white/90 border-2 border-emerald-200 rounded-3xl px-5 py-4 shadow-sm space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="text-lg">⚡</span>
-          <h2 class="text-sm sm:text-base font-black text-slate-800">자주 가는 배움터</h2>
-          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">터치 한 번으로 바로 이동!</span>
-        </div>
-      </div>
-      <div id="quick-links-grid" class="flex flex-wrap gap-2.5">
-        <!-- JS에서 바로가기 버튼 렌더링 -->
-      </div>
-    </section>
-
-    <!-- 2. 오늘의 대표 수업 앱 배너 (가장 눈에 띄는 영역) -->
-    <section id="featured-section" class="animate-popIn">
-      <!-- JS에서 동적으로 렌더링됩니다 -->
-    </section>
-
-    <!-- 3. 카테고리 필터 탭 -->
-    <section class="flex flex-wrap items-center justify-between gap-3 pt-1">
-      <div id="category-tabs" class="flex flex-wrap items-center gap-2">
-        <!-- JS에서 카테고리 버튼 렌더링 -->
-      </div>
-      <span id="app-count-badge" class="text-xs sm:text-sm font-extrabold text-slate-500 bg-white/80 border border-slate-200 px-3.5 py-1.5 rounded-full">
-        총 0개의 앱
-      </span>
-    </section>
-
-    <!-- 4. 우리 반 앱 카드 그리드 -->
-    <section id="apps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- JS에서 앱 카드 렌더링 -->
-    </section>
-
-  </main>
-
-  <!-- =========================================================
-       하단 푸터
-       ========================================================= -->
-  <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-8 text-center space-y-2">
-    <p class="text-xs sm:text-sm font-semibold text-slate-400">
-      💡 태블릿 홈 화면에 추가해 두면 매일 터치 한 번으로 바로 들어올 수 있어요!
-    </p>
-    <div>
-      <button id="btn-footer-teacher" type="button" class="text-[11px] font-bold text-slate-300 hover:text-indigo-500 transition px-2 py-1 rounded-lg">
-        🔒 선생님 관리
-      </button>
-    </div>
-  </footer>
-
-  <!-- =========================================================
-       공용 안내 모달 (alert 대체용: 준비 중 앱 안내 등)
-       ========================================================= -->
-  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-    <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl animate-popIn">
-      <div id="info-modal-emoji" class="text-5xl mb-3">🦉</div>
-      <h2 id="info-modal-title" class="text-xl font-black text-slate-800 mb-2">준비 중인 앱이에요!</h2>
-      <p id="info-modal-desc" class="text-sm sm:text-base font-bold text-slate-600 leading-relaxed mb-6 break-keep">
-        선생님이 열심히 만들고 있어요. 곧 멋지게 완성해서 만나요!
-      </p>
-      <button id="btn-close-info" type="button" class="w-full py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-white font-black text-base shadow-md transition active:scale-95">
-        알겠어요! 확인
-      </button>
+  <!-- 준비 중 안내 -->
+  <div id="info-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="card dialog">
+      <div class="fox" data-fox="think"></div>
+      <h2 id="info-modal-title"></h2>
+      <p id="info-modal-desc" class="muted"></p>
+      <button id="btn-close-info" type="button" class="btn btn-main" style="width:100%">알겠어요</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       선생님 암호 잠금 모달 (학생 접근 방지)
-       ========================================================= -->
-  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-    <div class="bg-white border-4 border-indigo-200 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-popIn space-y-4">
-      <div class="text-4xl">🔐</div>
-      <div>
-        <h2 class="text-xl font-black text-slate-800">선생님 전용 공간</h2>
-        <p id="pin-modal-desc" class="text-xs sm:text-sm font-bold text-slate-500 mt-1">
-          관리자 암호를 입력해 주세요.
-        </p>
+  <!-- 선생님 암호 -->
+  <div id="pin-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <form id="pin-form" class="card dialog">
+      <h2 id="pin-title">선생님만 들어갈 수 있어요</h2>
+      <p id="pin-modal-desc" class="muted"></p>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="16" autocomplete="off" aria-label="관리자 암호" class="input" style="text-align:center;font-size:22px;letter-spacing:.2em">
+      <p id="pin-error" hidden role="alert" style="color:var(--danger);font-weight:700;margin:10px 0 0"></p>
+      <div class="row" style="margin-top:16px">
+        <button id="btn-cancel-pin" type="button" class="btn">취소</button>
+        <button id="btn-confirm-pin" type="submit" class="btn btn-main">열기</button>
       </div>
-      <input id="pin-input" type="password" inputmode="numeric" maxlength="16" placeholder="암호 입력" class="w-full px-4 py-3 rounded-2xl border-2 border-indigo-200 focus:border-indigo-500 outline-none text-center text-lg font-black tracking-widest">
-      <p id="pin-error" class="hidden text-xs font-extrabold text-rose-600"></p>
-      <div class="flex gap-2 pt-1">
-        <button id="btn-cancel-pin" type="button" class="flex-1 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-sm">
-          취소
-        </button>
-        <button id="btn-confirm-pin" type="button" class="flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-md">
-          열기
-        </button>
-      </div>
-    </div>
+    </form>
   </div>
 
-  <!-- =========================================================
-       선생님 관리 모달 (구글 시트 연동, 학급 정보, 바로가기, 앱 추가/수정)
-       ========================================================= -->
-  <div id="teacher-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-2 border-indigo-200 animate-popIn">
-      <!-- 모달 헤더 -->
-      <div class="px-6 py-4 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-2xl">⚙️</span>
-          <h2 class="text-lg sm:text-xl font-black text-indigo-950">선생님 런처 관리 모드</h2>
-        </div>
-        <button id="btn-close-teacher" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-sm font-extrabold text-slate-600 hover:bg-slate-100">
-          ✖ 닫기
-        </button>
+  <!-- 선생님 관리 -->
+  <div id="teacher-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="teacher-title">
+    <div class="card panel">
+      <div class="panel-head">
+        <h2 id="teacher-title">선생님 관리</h2>
+        <button id="btn-close-teacher" type="button" class="btn btn-sm">닫기</button>
       </div>
-
-      <!-- 모달 바디 -->
-      <div class="p-6 overflow-y-auto space-y-6">
-        <!-- 0. 구글 스프레드시트 실시간 연동 & 암호 관리 -->
-        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm sm:text-base font-black text-emerald-950 flex items-center gap-1.5">
-              ☁️ 구글 스프레드시트 실시간 연동 (HTML 무수정!)
-            </h3>
-            <span id="sheet-conn-pill" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white text-slate-500 border border-slate-200">
-              미연결
-            </span>
-          </div>
-          <p class="text-xs font-bold text-emerald-800 leading-relaxed">
-            Apps Script 웹 앱 주소를 한 번만 연결해 <code>index.html</code>을 저장해 두면, 이후에는 <strong>[☁️ 구글 시트에 실시간 반영]</strong> 버튼(또는 시트 직접 수정)만으로 모든 학생 화면이 즉시 바뀝니다!
-          </p>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="edit-sync-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 outline-none text-xs sm:text-sm font-bold bg-white">
-            <button id="btn-save-sync-url" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shrink-0">
-              🔗 연결 & 불러오기
-            </button>
-          </div>
-          <!-- 관리자 암호 변경 -->
-          <div class="pt-2 border-t border-emerald-200/70 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-extrabold text-emerald-900">🔐 관리자 암호 변경:</span>
-            <input id="edit-new-pin" type="password" inputmode="numeric" maxlength="16" placeholder="새 암호 (4자리 이상)" class="w-40 px-3 py-1.5 rounded-xl border border-emerald-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white">
-            <button id="btn-change-pin" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-extrabold">
-              암호 변경
-            </button>
-          </div>
-        </div>
-
-        <!-- 1. 학급 기본 정보 -->
-        <div class="space-y-3">
-          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">🏫 학급 이름 및 오늘 안내</h3>
-          <div class="grid grid-cols-1 gap-3">
-            <div>
-              <label for="edit-class-title" class="block text-xs font-extrabold text-slate-500 mb-1">런처 제목 (학급명)</label>
-              <input id="edit-class-title" type="text" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
-            </div>
-            <div>
-              <label for="edit-class-notice" class="block text-xs font-extrabold text-slate-500 mb-1">선생님의 오늘 안내 문구</label>
-              <input id="edit-class-notice" type="text" class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
-            </div>
-          </div>
-          <button id="btn-save-info" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold transition">
-            💾 학급 안내 저장하기
-          </button>
-        </div>
-
-        <hr class="border-slate-200">
-
-        <!-- 2. 자주 가는 배움터 (바로가기) 관리 -->
-        <div class="space-y-3">
-          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">⚡ 자주 가는 배움터 (바로가기) 관리</h3>
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-            <div class="text-xs font-black text-slate-600">➕ 새 바로가기 추가 (미니북, 팅커벨, 타자연습, ZEP 퀴즈, 패들렛 등)</div>
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <input id="new-ql-title" type="text" placeholder="사이트 이름 *" class="sm:col-span-4 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white">
-              <input id="new-ql-emoji" type="text" placeholder="이모지" value="🔗" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white text-center">
-              <select id="new-ql-color" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white">
-                <option value="amber">노랑</option>
-                <option value="sky">하늘</option>
-                <option value="emerald">민트</option>
-                <option value="rose">분홍</option>
-                <option value="violet">보라</option>
-                <option value="orange">주황</option>
-              </select>
-              <button id="btn-add-ql" type="button" class="sm:col-span-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold shadow-sm">
-                ➕ 추가
-              </button>
-              <input id="new-ql-url" type="url" placeholder="연결 주소 (예: https://...)" class="sm:col-span-12 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white">
-            </div>
-          </div>
-          <div id="teacher-ql-list" class="space-y-2">
-            <!-- JS에서 바로가기 관리 목록 렌더링 -->
-          </div>
-        </div>
-
-        <hr class="border-slate-200">
-
-        <!-- 3. 새 수업 앱 추가 -->
-        <div class="space-y-3">
-          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">➕ 새 수업 웹앱 추가하기</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="new-app-title" class="block text-xs font-extrabold text-slate-500 mb-1">앱 이름 *</label>
-              <input id="new-app-title" type="text" placeholder="예: 3학년 사회 퀴즈" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
-            </div>
-            <div>
-              <label for="new-app-emoji" class="block text-xs font-extrabold text-slate-500 mb-1">아이콘 (이모지)</label>
-              <input id="new-app-emoji" type="text" placeholder="예: 🎯" value="✨" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
-            </div>
-            <div class="sm:col-span-2">
-              <label for="new-app-desc" class="block text-xs font-extrabold text-slate-500 mb-1">학생용 쉬운 설명 *</label>
-              <input id="new-app-desc" type="text" placeholder="예: 우리 고장의 모습을 퀴즈로 재미있게 복습해 보아요!" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
-            </div>
-            <div>
-              <label for="new-app-url" class="block text-xs font-extrabold text-slate-500 mb-1">연결 주소 (HTML 파일명 또는 URL)</label>
-              <input id="new-app-url" type="text" placeholder="예: quiz.html 또는 https://..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold">
-            </div>
-            <div>
-              <label for="new-app-category" class="block text-xs font-extrabold text-slate-500 mb-1">분류 (카테고리)</label>
-              <select id="new-app-category" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-400 outline-none text-sm font-bold bg-white">
-                <option value="진로·탐구">진로·탐구</option>
-                <option value="수업 도구">수업 도구</option>
-                <option value="놀이·퀴즈">놀이·퀴즈</option>
-                <option value="학급 소통">학급 소통</option>
-              </select>
-            </div>
-          </div>
-          <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-700 cursor-pointer pt-1">
-            <input id="new-app-featured" type="checkbox" class="w-4 h-4 rounded accent-indigo-600">
-            <span>이 앱을 맨 위 '오늘의 대표 수업 앱'으로 올리기</span>
-          </label>
-          <div>
-            <button id="btn-add-app" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold shadow-sm transition">
-              ➕ 목록에 앱 추가하기
-            </button>
-          </div>
-        </div>
-
-        <hr class="border-slate-200">
-
-        <!-- 4. 등록된 앱 목록 관리 (수정 / 순서 이동 / 대표 설정 / 숨기기 / 삭제) -->
-        <div class="space-y-2.5">
-          <h3 class="text-base font-black text-slate-800 flex items-center gap-1.5">📋 등록된 앱 관리 (수정 · 순서 변경)</h3>
-          <div id="teacher-app-list" class="space-y-2.5">
-            <!-- JS에서 렌더링 -->
-          </div>
-        </div>
+      <div class="panel-tabs" role="tablist">
+        <button type="button" role="tab" data-panel="apps">앱</button>
+        <button type="button" role="tab" data-panel="links">바로가기</button>
+        <button type="button" role="tab" data-panel="class">안내</button>
+        <button type="button" role="tab" data-panel="setup">연결·암호</button>
       </div>
+      <div class="panel-body">
+        <section data-panel-body="apps">
+          <details class="box" id="new-app-box">
+            <summary style="font-weight:800;cursor:pointer">+ 새 앱 추가</summary>
+            <div class="grid2" style="margin-top:12px">
+              <label class="field">앱 이름 (꼭 써 주세요)<input id="new-app-title" type="text" placeholder="예: 3학년 사회 퀴즈"></label>
+              <label class="field">아이콘 이모지<input id="new-app-emoji" type="text" value="✨"></label>
+              <label class="field wide">학생에게 보일 설명 (꼭 써 주세요)<input id="new-app-desc" type="text" placeholder="예: 우리 고장을 퀴즈로 알아봐요."></label>
+              <label class="field wide">연결 주소 (비워 두면 '준비 중'으로 보여요)<input id="new-app-url" type="text" placeholder="https://... 또는 quiz.html"></label>
+              <label class="field">종류<select id="new-app-category"></select></label>
+              <label class="field">아이콘 배경색<select id="new-app-color"></select></label>
+            </div>
+            <label class="check" style="margin-top:8px"><input id="new-app-featured" type="checkbox"> 오늘의 앱으로 올리기</label>
+            <button id="btn-add-app" type="button" class="btn btn-main" style="margin-top:8px;width:100%">목록에 추가</button>
+          </details>
+          <div id="teacher-app-list"></div>
+        </section>
 
-      <!-- 모달 푸터 -->
-      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <button id="btn-reset-default" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs sm:text-sm font-extrabold transition">
-          🔄 기본값으로 되돌리기
-        </button>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-sync-push" type="button" class="hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
-            ☁️ 구글 시트에 실시간 반영
-          </button>
-          <button id="btn-copy-full-html" type="button" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition">
-            📋 전체 HTML 복사
-          </button>
-          <button id="btn-download-html" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
-            💾 index.html 파일 저장
-          </button>
-        </div>
+        <section data-panel-body="links" hidden>
+          <details class="box" id="new-ql-box">
+            <summary style="font-weight:800;cursor:pointer">+ 새 바로가기 추가</summary>
+            <div class="grid2" style="margin-top:12px">
+              <label class="field">사이트 이름 (꼭 써 주세요)<input id="new-ql-title" type="text"></label>
+              <label class="field">아이콘 이모지<input id="new-ql-emoji" type="text" value="🔗"></label>
+              <label class="field wide">연결 주소<input id="new-ql-url" type="text" inputmode="url" placeholder="https://..."></label>
+            </div>
+            <button id="btn-add-ql" type="button" class="btn btn-main" style="margin-top:12px;width:100%">목록에 추가</button>
+          </details>
+          <div id="teacher-ql-list"></div>
+        </section>
+
+        <section data-panel-body="class" hidden>
+          <label class="field">학급 이름<input id="edit-class-title" type="text" maxlength="30"></label>
+          <label class="field">오늘의 안내 (슬기 여우가 말해 줘요)<input id="edit-class-notice" type="text" maxlength="80"></label>
+          <button id="btn-save-info" type="button" class="btn btn-main">안내 저장</button>
+        </section>
+
+        <section data-panel-body="setup" hidden>
+          <div class="box">
+            <h3>구글 시트 연결 <span id="sheet-conn-pill" class="badge"></span></h3>
+            <p class="muted small">연결해 두면 아래의 '학생 화면에 반영'을 누를 때 모든 학생 화면이 바뀝니다.</p>
+            <label class="field" style="margin-top:10px">웹 앱 주소<input id="edit-sync-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+            <button id="btn-save-sync-url" type="button" class="btn" style="margin-top:10px">연결하고 불러오기</button>
+          </div>
+          <div class="box">
+            <h3>관리자 암호 바꾸기</h3>
+            <label class="field" style="margin-top:8px">새 암호 (4자리 이상)<input id="edit-new-pin" type="password" inputmode="numeric" maxlength="16" autocomplete="new-password"></label>
+            <button id="btn-change-pin" type="button" class="btn" style="margin-top:10px">암호 바꾸기</button>
+          </div>
+          <div class="box">
+            <h3>파일로 보관</h3>
+            <p class="muted small">지금 목록이 들어 있는 런처 파일을 저장합니다. GitHub에 그대로 올릴 수 있어요.</p>
+            <div class="item-actions">
+              <button id="btn-download-html" type="button" class="btn">index.html 저장</button>
+              <button id="btn-copy-full-html" type="button" class="btn">전체 코드 복사</button>
+              <button id="btn-reset-default" type="button" class="btn btn-danger">처음 목록으로 되돌리기</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="panel-foot">
+        <p id="save-state" role="status"></p>
+        <button id="btn-discard" type="button" class="btn btn-sm" hidden>변경 취소</button>
+        <button id="btn-sync-push" type="button" class="btn btn-main">학생 화면에 반영</button>
       </div>
     </div>
   </div>
 
-  <!-- 토스트 알림 -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 pointer-events-none z-[60] bg-slate-900 text-white px-5 py-3 rounded-full text-sm font-extrabold shadow-xl transition-all duration-300 text-center max-w-[90vw]">
-    알림 메시지
-  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- =========================================================
-       ★ 학급 앱 설정 데이터 (자동 저장/내보내기 시 이 영역만 안전하게 갱신됩니다) ★
-       ========================================================= -->
+  <!-- 앱 목록 자료: '파일로 보관'을 누르면 이 부분만 새 내용으로 바뀝니다 -->
   <script type="application/json" id="launcher-data">
 {
   "_updatedAt": 1798020300000,
@@ -523,1143 +484,759 @@
 }
   </script>
 
-  <!-- =========================================================
-       자바스크립트 영역
-       ========================================================= -->
   <script>
     let baseHtmlSnapshot = '';
     const DEFAULT_DATA = JSON.parse(document.getElementById('launcher-data').textContent);
-
-    /* ==========================================================
-       1. 색상 테마 맵 (Tailwind 클래스 안전 매핑)
-       ========================================================== */
-    const COLOR_STYLES = {
-      amber:   { border: 'border-amber-200 hover:border-amber-400', bg: 'bg-amber-100', badge: 'bg-amber-100 text-amber-800', btn: 'bg-amber-400 hover:bg-amber-500 text-white', pill: 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-900' },
-      sky:     { border: 'border-sky-200 hover:border-sky-400',     bg: 'bg-sky-100',   badge: 'bg-sky-100 text-sky-800',     btn: 'bg-sky-500 hover:bg-sky-600 text-white',     pill: 'bg-sky-50 hover:bg-sky-100 border-sky-200 text-sky-900' },
-      emerald: { border: 'border-emerald-200 hover:border-emerald-400', bg: 'bg-emerald-100', badge: 'bg-emerald-100 text-emerald-800', btn: 'bg-emerald-500 hover:bg-emerald-600 text-white', pill: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-900' },
-      rose:    { border: 'border-rose-200 hover:border-rose-400',   bg: 'bg-rose-100',  badge: 'bg-rose-100 text-rose-800',   btn: 'bg-rose-500 hover:bg-rose-600 text-white',   pill: 'bg-rose-50 hover:bg-rose-100 border-rose-200 text-rose-900' },
-      violet:  { border: 'border-violet-200 hover:border-violet-400', bg: 'bg-violet-100', badge: 'bg-violet-100 text-violet-800', btn: 'bg-violet-500 hover:bg-violet-600 text-white', pill: 'bg-violet-50 hover:bg-violet-100 border-violet-200 text-violet-900' },
-      orange:  { border: 'border-orange-200 hover:border-orange-400', bg: 'bg-orange-100', badge: 'bg-orange-100 text-orange-800', btn: 'bg-orange-500 hover:bg-orange-600 text-white', pill: 'bg-orange-50 hover:bg-orange-100 border-orange-200 text-orange-900' }
-    };
-
-    const COLOR_LABELS = {
-      amber: '노랑',
-      sky: '하늘',
-      emerald: '민트',
-      rose: '분홍',
-      violet: '보라',
-      orange: '주황'
-    };
-
+    const COLOR_LABELS = { amber: '노랑', sky: '하늘', emerald: '민트', rose: '분홍', violet: '보라', orange: '주황' };
     const CATEGORIES = ['전체', '진로·탐구', '수업 도구', '놀이·퀴즈', '학급 소통'];
     const STORAGE_KEY = 'class_app_launcher_v1';
+    const THEME_KEY = 'ff_theme';   // 같은 주소에 있는 우리 반 앱이 함께 씁니다.
+    const SOUND_KEY = 'ff_muted';
+    const LOCAL_FALLBACK_PIN = '1234'; // 구글 시트를 연결하지 않았을 때만 쓰는 첫 암호
 
-    /* ==========================================================
-       2. Web Audio API 효과음 엔진 (외부 음원 불필요)
-       ========================================================== */
+    const $ = id => document.getElementById(id);
+    const clone = value => JSON.parse(JSON.stringify(value));
+    const icon = name => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+    function readStorage(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function writeStorage(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
+
+    /* ===== 1. 슬기 여우 ===== */
+    const FOX = {"face": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"62 26 276 252\" aria-hidden=\"true\"><path d=\"M92 158C78 108 82 58 100 40C104 36 109 36 114 39C144 56 170 82 184 108Z\" fill=\"#FF9F1C\"/><path d=\"M85 98C86 72 91 49 100 40C104 36 109 36 114 39C125 45 135 53 145 62C126 68 104 78 85 98Z\" fill=\"#7A3B1B\" stroke=\"#7A3B1B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M106 140C99 113 101 95 107 83C128 88 145 101 157 116Z\" fill=\"#FFF4DF\"/><g transform=\"matrix(-1 0 0 1 400 0)\"><path d=\"M92 158C78 108 82 58 100 40C104 36 109 36 114 39C144 56 170 82 184 108Z\" fill=\"#FF9F1C\"/><path d=\"M85 98C86 72 91 49 100 40C104 36 109 36 114 39C125 45 135 53 145 62C126 68 104 78 85 98Z\" fill=\"#7A3B1B\" stroke=\"#7A3B1B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M106 140C99 113 101 95 107 83C128 88 145 101 157 116Z\" fill=\"#FFF4DF\"/><\/g><path d=\"M200 88C268 88 316 130 326 186C330 208 312 236 282 251C258 263 229 268 200 268C171 268 142 263 118 251C88 236 70 208 74 186C84 130 132 88 200 88Z\" fill=\"#FF9F1C\" stroke=\"#FF9F1C\" stroke-width=\"7\"/><path d=\"M74 190C98 176 128 186 150 202C168 215 184 208 200 208C216 208 232 215 250 202C272 186 302 176 326 190C326 211 309 237 282 251C258 263 229 268 200 268C171 268 142 263 118 251C91 237 74 211 74 190Z\" fill=\"#FFF4DF\"/><path d=\"M133 122C126 104 136 84 156 78C150 70 152 62 158 56C164 66 174 70 184 70C182 58 188 46 200 40C200 54 208 62 220 66C226 58 236 56 246 58C240 64 240 72 246 78C264 86 274 104 268 122C262 116 254 113 246 113C248 121 246 128 241 134C233 122 220 115 206 114C196 128 178 137 158 138C163 132 165 126 165 120C152 116 142 117 133 122Z\" fill=\"#F7F9FB\" stroke=\"#C3CBD6\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M200 54C188 68 184 84 188 102M222 74C212 82 208 92 209 104M160 88C156 94 154 100 155 107M244 88C248 94 249 99 248 105M176 86C172 96 172 106 176 118\" fill=\"none\" stroke=\"#AEB8C6\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"106\" cy=\"225\" rx=\"15\" ry=\"10\" fill=\"#FF8F7A\" opacity=\".55\"/><ellipse cx=\"294\" cy=\"225\" rx=\"15\" ry=\"10\" fill=\"#FF8F7A\" opacity=\".55\"/><circle cx=\"148\" cy=\"183\" r=\"35\" fill=\"#fff\" opacity=\".38\"/><circle cx=\"252\" cy=\"183\" r=\"35\" fill=\"#fff\" opacity=\".38\"/><ellipse cx=\"148\" cy=\"182\" rx=\"13\" ry=\"16\" fill=\"#222538\"/><circle cx=\"152\" cy=\"175\" r=\"5\" fill=\"#fff\"/><circle cx=\"143\" cy=\"188\" r=\"2.5\" fill=\"#fff\"/><ellipse cx=\"252\" cy=\"182\" rx=\"13\" ry=\"16\" fill=\"#222538\"/><circle cx=\"256\" cy=\"175\" r=\"5\" fill=\"#fff\"/><circle cx=\"247\" cy=\"188\" r=\"2.5\" fill=\"#fff\"/><path d=\"M112 178L80 170M288 178L320 170\" stroke=\"#3B4A6B\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M182 178Q200 167 218 178\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"148\" cy=\"183\" r=\"35\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\"/><circle cx=\"252\" cy=\"183\" r=\"35\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\"/><path d=\"M184 207C184 200 191 198 200 198C209 198 216 200 216 207C216 214 207 221 200 221C193 221 184 214 184 207Z\" fill=\"#222538\"/><path d=\"M200 220V228M181 229Q191 241 200 229Q209 241 219 229\" fill=\"none\" stroke=\"#222538\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><\/svg>", "hello": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"14 24 424 416\" aria-hidden=\"true\"><g transform=\"translate(-22 8) rotate(9 238 370) scale(1.08 1.0)\"><path d=\"M238 392C318 414 384 372 380 298C378 256 352 232 366 180C322 200 296 238 300 284C303 322 276 344 238 346Z\" fill=\"#FF9F1C\"/><path d=\"M375 268C368 244 356 220 366 180C335 194 312 217 303 248C313 256 322 246 332 254C344 264 354 254 375 268Z\" fill=\"#FFF4DF\"/><path d=\"M360 222C359 208 361 196 366 180C347 189 331 201 319 216C328 224 334 214 342 221C348 227 354 218 360 222Z\" fill=\"#2EC4B6\"/><\/g><path d=\"M150 306Q92.0 290.4 66 262\" fill=\"none\" stroke=\"#F07F13\" stroke-width=\"30\" stroke-linecap=\"round\"/><circle cx=\"66\" cy=\"262\" r=\"16.5\" fill=\"#7A3B1B\"/><ellipse cx=\"166\" cy=\"412\" rx=\"31\" ry=\"18\" fill=\"#7A3B1B\"/><ellipse cx=\"234\" cy=\"412\" rx=\"31\" ry=\"18\" fill=\"#7A3B1B\"/><path d=\"M200 250C240 250 262 306 264 352C266 394 240 412 200 412C160 412 134 394 136 352C138 306 160 250 200 250Z\" fill=\"#FF9F1C\"/><path d=\"M200 288C224 288 238 322 238 356C238 388 222 402 200 402C178 402 162 388 162 356C162 322 176 288 200 288Z\" fill=\"#FFF4DF\"/><path d=\"M214 280L254 336C257 341 254 346 249 346L228 344L206 286Z\" fill=\"#1E9E92\"/><path d=\"M142 254C168 272 232 272 258 254C268 262 268 276 260 284C232 302 168 302 140 284C132 276 132 262 142 254Z\" fill=\"#2EC4B6\"/><path d=\"M92 158C78 108 82 58 100 40C104 36 109 36 114 39C144 56 170 82 184 108Z\" fill=\"#FF9F1C\"/><path d=\"M85 98C86 72 91 49 100 40C104 36 109 36 114 39C125 45 135 53 145 62C126 68 104 78 85 98Z\" fill=\"#7A3B1B\" stroke=\"#7A3B1B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M106 140C99 113 101 95 107 83C128 88 145 101 157 116Z\" fill=\"#FFF4DF\"/><g transform=\"matrix(-1 0 0 1 400 0)\"><path d=\"M92 158C78 108 82 58 100 40C104 36 109 36 114 39C144 56 170 82 184 108Z\" fill=\"#FF9F1C\"/><path d=\"M85 98C86 72 91 49 100 40C104 36 109 36 114 39C125 45 135 53 145 62C126 68 104 78 85 98Z\" fill=\"#7A3B1B\" stroke=\"#7A3B1B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M106 140C99 113 101 95 107 83C128 88 145 101 157 116Z\" fill=\"#FFF4DF\"/><\/g><path d=\"M200 88C268 88 316 130 326 186C330 208 312 236 282 251C258 263 229 268 200 268C171 268 142 263 118 251C88 236 70 208 74 186C84 130 132 88 200 88Z\" fill=\"#FF9F1C\" stroke=\"#FF9F1C\" stroke-width=\"7\"/><path d=\"M74 190C98 176 128 186 150 202C168 215 184 208 200 208C216 208 232 215 250 202C272 186 302 176 326 190C326 211 309 237 282 251C258 263 229 268 200 268C171 268 142 263 118 251C91 237 74 211 74 190Z\" fill=\"#FFF4DF\"/><path d=\"M133 122C126 104 136 84 156 78C150 70 152 62 158 56C164 66 174 70 184 70C182 58 188 46 200 40C200 54 208 62 220 66C226 58 236 56 246 58C240 64 240 72 246 78C264 86 274 104 268 122C262 116 254 113 246 113C248 121 246 128 241 134C233 122 220 115 206 114C196 128 178 137 158 138C163 132 165 126 165 120C152 116 142 117 133 122Z\" fill=\"#F7F9FB\" stroke=\"#C3CBD6\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M200 54C188 68 184 84 188 102M222 74C212 82 208 92 209 104M160 88C156 94 154 100 155 107M244 88C248 94 249 99 248 105M176 86C172 96 172 106 176 118\" fill=\"none\" stroke=\"#AEB8C6\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"106\" cy=\"225\" rx=\"15\" ry=\"10\" fill=\"#FF8F7A\" opacity=\".55\"/><ellipse cx=\"294\" cy=\"225\" rx=\"15\" ry=\"10\" fill=\"#FF8F7A\" opacity=\".55\"/><circle cx=\"148\" cy=\"183\" r=\"35\" fill=\"#fff\" opacity=\".38\"/><circle cx=\"252\" cy=\"183\" r=\"35\" fill=\"#fff\" opacity=\".38\"/><path d=\"M133 188Q148 164 163 188\" fill=\"none\" stroke=\"#222538\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M237 188Q252 164 267 188\" fill=\"none\" stroke=\"#222538\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M112 178L80 170M288 178L320 170\" stroke=\"#3B4A6B\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M182 178Q200 167 218 178\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"148\" cy=\"183\" r=\"35\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\"/><circle cx=\"252\" cy=\"183\" r=\"35\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\"/><path d=\"M184 207C184 200 191 198 200 198C209 198 216 200 216 207C216 214 207 221 200 221C193 221 184 214 184 207Z\" fill=\"#222538\"/><path d=\"M180 227Q200 233 220 227Q218 252 200 252Q182 252 180 227Z\" fill=\"#222538\"/><path d=\"M188 245Q200 237 212 245Q207 252 200 252Q193 252 188 245Z\" fill=\"#FF8F7A\"/><path d=\"M250 306Q272.0 342.8 250 362\" fill=\"none\" stroke=\"#F07F13\" stroke-width=\"30\" stroke-linecap=\"round\"/><circle cx=\"250\" cy=\"362\" r=\"16.5\" fill=\"#7A3B1B\"/><\/svg>", "think": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"14 24 424 416\" aria-hidden=\"true\"><g transform=\"translate(-22 8) rotate(9 238 370) scale(1.08 1.0)\"><path d=\"M238 392C318 414 384 372 380 298C378 256 352 232 366 180C322 200 296 238 300 284C303 322 276 344 238 346Z\" fill=\"#FF9F1C\"/><path d=\"M375 268C368 244 356 220 366 180C335 194 312 217 303 248C313 256 322 246 332 254C344 264 354 254 375 268Z\" fill=\"#FFF4DF\"/><path d=\"M360 222C359 208 361 196 366 180C347 189 331 201 319 216C328 224 334 214 342 221C348 227 354 218 360 222Z\" fill=\"#2EC4B6\"/><\/g><ellipse cx=\"166\" cy=\"412\" rx=\"31\" ry=\"18\" fill=\"#7A3B1B\"/><ellipse cx=\"234\" cy=\"412\" rx=\"31\" ry=\"18\" fill=\"#7A3B1B\"/><path d=\"M200 250C240 250 262 306 264 352C266 394 240 412 200 412C160 412 134 394 136 352C138 306 160 250 200 250Z\" fill=\"#FF9F1C\"/><path d=\"M200 288C224 288 238 322 238 356C238 388 222 402 200 402C178 402 162 388 162 356C162 322 176 288 200 288Z\" fill=\"#FFF4DF\"/><path d=\"M214 280L254 336C257 341 254 346 249 346L228 344L206 286Z\" fill=\"#1E9E92\"/><path d=\"M142 254C168 272 232 272 258 254C268 262 268 276 260 284C232 302 168 302 140 284C132 276 132 262 142 254Z\" fill=\"#2EC4B6\"/><path d=\"M92 158C78 108 82 58 100 40C104 36 109 36 114 39C144 56 170 82 184 108Z\" fill=\"#FF9F1C\"/><path d=\"M85 98C86 72 91 49 100 40C104 36 109 36 114 39C125 45 135 53 145 62C126 68 104 78 85 98Z\" fill=\"#7A3B1B\" stroke=\"#7A3B1B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M106 140C99 113 101 95 107 83C128 88 145 101 157 116Z\" fill=\"#FFF4DF\"/><g transform=\"matrix(-1 0 0 1 400 0)\"><path d=\"M92 158C78 108 82 58 100 40C104 36 109 36 114 39C144 56 170 82 184 108Z\" fill=\"#FF9F1C\"/><path d=\"M85 98C86 72 91 49 100 40C104 36 109 36 114 39C125 45 135 53 145 62C126 68 104 78 85 98Z\" fill=\"#7A3B1B\" stroke=\"#7A3B1B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M106 140C99 113 101 95 107 83C128 88 145 101 157 116Z\" fill=\"#FFF4DF\"/><\/g><path d=\"M200 88C268 88 316 130 326 186C330 208 312 236 282 251C258 263 229 268 200 268C171 268 142 263 118 251C88 236 70 208 74 186C84 130 132 88 200 88Z\" fill=\"#FF9F1C\" stroke=\"#FF9F1C\" stroke-width=\"7\"/><path d=\"M74 190C98 176 128 186 150 202C168 215 184 208 200 208C216 208 232 215 250 202C272 186 302 176 326 190C326 211 309 237 282 251C258 263 229 268 200 268C171 268 142 263 118 251C91 237 74 211 74 190Z\" fill=\"#FFF4DF\"/><path d=\"M133 122C126 104 136 84 156 78C150 70 152 62 158 56C164 66 174 70 184 70C182 58 188 46 200 40C200 54 208 62 220 66C226 58 236 56 246 58C240 64 240 72 246 78C264 86 274 104 268 122C262 116 254 113 246 113C248 121 246 128 241 134C233 122 220 115 206 114C196 128 178 137 158 138C163 132 165 126 165 120C152 116 142 117 133 122Z\" fill=\"#F7F9FB\" stroke=\"#C3CBD6\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M200 54C188 68 184 84 188 102M222 74C212 82 208 92 209 104M160 88C156 94 154 100 155 107M244 88C248 94 249 99 248 105M176 86C172 96 172 106 176 118\" fill=\"none\" stroke=\"#AEB8C6\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"106\" cy=\"225\" rx=\"15\" ry=\"10\" fill=\"#FF8F7A\" opacity=\".55\"/><ellipse cx=\"294\" cy=\"225\" rx=\"15\" ry=\"10\" fill=\"#FF8F7A\" opacity=\".55\"/><circle cx=\"148\" cy=\"183\" r=\"35\" fill=\"#fff\" opacity=\".38\"/><circle cx=\"252\" cy=\"183\" r=\"35\" fill=\"#fff\" opacity=\".38\"/><ellipse cx=\"148\" cy=\"182\" rx=\"13\" ry=\"16\" fill=\"#222538\"/><circle cx=\"152\" cy=\"173\" r=\"6\" fill=\"#fff\"/><ellipse cx=\"252\" cy=\"182\" rx=\"13\" ry=\"16\" fill=\"#222538\"/><circle cx=\"256\" cy=\"173\" r=\"6\" fill=\"#fff\"/><path d=\"M126 146Q140 136 158 141M242 135Q258 127 274 138\" fill=\"none\" stroke=\"#AEB8C6\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M112 178L80 170M288 178L320 170\" stroke=\"#3B4A6B\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M182 178Q200 167 218 178\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><circle cx=\"148\" cy=\"183\" r=\"35\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\"/><circle cx=\"252\" cy=\"183\" r=\"35\" fill=\"none\" stroke=\"#3B4A6B\" stroke-width=\"6.5\"/><path d=\"M184 207C184 200 191 198 200 198C209 198 216 200 216 207C216 214 207 221 200 221C193 221 184 214 184 207Z\" fill=\"#222538\"/><path d=\"M188 238Q200 232 212 238\" fill=\"none\" stroke=\"#222538\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150 306Q128.0 342.8 150 362\" fill=\"none\" stroke=\"#F07F13\" stroke-width=\"30\" stroke-linecap=\"round\"/><circle cx=\"150\" cy=\"362\" r=\"16.5\" fill=\"#7A3B1B\"/><path d=\"M252 308L278 346L226 290\" fill=\"none\" stroke=\"#F07F13\" stroke-width=\"28\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"222\" cy=\"278\" r=\"16.5\" fill=\"#7A3B1B\"/><path d=\"M336 84Q340 62 358 66Q376 72 366 90Q354 100 354 114\" fill=\"none\" stroke=\"#2EC4B6\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"354\" cy=\"132\" r=\"6\" fill=\"#2EC4B6\"/><\/svg>"};
+    function drawFoxes() {
+      document.querySelectorAll('[data-fox]').forEach(el => { el.innerHTML = FOX[el.dataset.fox]; });
+    }
+
+    /* ===== 2. 효과음 ===== */
     const SoundFX = {
       ctx: null,
-      muted: false,
-      init() {
+      muted: readStorage(SOUND_KEY) === '1',
+      // notes: [처음 높이, 끝 높이, 시작(초), 길이(초)]
+      play(notes, type = 'sine') {
+        if (this.muted) return;
         try {
-          if (!this.ctx) {
-            const AC = window.AudioContext || window.webkitAudioContext;
-            if (AC) this.ctx = new AC();
-          }
-          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+          if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          notes.forEach(([from, to, delay, length]) => {
+            const start = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(from, start);
+            if (to !== from) osc.frequency.exponentialRampToValueAtTime(to, start + length);
+            gain.gain.setValueAtTime(0.14, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + length);
+            osc.connect(gain).connect(this.ctx.destination);
+            osc.start(start);
+            osc.stop(start + length);
+          });
         } catch (e) {}
       },
-      playClick() {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.09);
-      },
-      playLaunch() {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-        [523.25, 659.25, 783.99].forEach((freq, i) => {
-          const now = this.ctx.currentTime + i * 0.07;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.15, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.22);
-        });
-      },
-      playBoing() {
-        if (this.muted) return;
-        this.init();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(340, now);
-        osc.frequency.exponentialRampToValueAtTime(480, now + 0.14);
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.16);
-      }
+      playClick() { this.play([[520, 760, 0, 0.09]]); },
+      playLaunch() { this.play([523.25, 659.25, 783.99].map((f, i) => [f, f, i * 0.07, 0.22]), 'triangle'); },
+      playBoing() { this.play([[340, 480, 0, 0.16]]); }
     };
 
-    /* ==========================================================
-       3. 상태 로드 및 유틸리티
-       ========================================================== */
-    let appState = loadState();
+    /* ===== 3. 목록 저장과 불러오기 ===== */
     let activeCategory = '전체';
     let editingAppId = null;
     let editingQuickLinkId = null;
     let verifiedPin = '';
-    const LOCAL_FALLBACK_PIN = '1234';
+    let lastSyncAt = 0;
+
+    // 예전 기본 문구가 그대로 남아 있을 때만 쉬운 문구로 바꿔 보여 줌 (선생님이 직접 고친 문구는 건드리지 않음)
+    const TEXT_UPDATES = {
+      '오늘도 즐겁게 배워 보아요! 🦉': '오늘도 즐겁게 배워 보아요!',
+      '게임하듯이 선생님을 알아봐요.': '게임처럼 임무를 풀며 우리 선생님을 알아봐요.',
+      '인생 네컷을 만들어봐요.': '사진 네 장으로 우리 반 추억을 만들어요.',
+      '선생님(나) 사용 설명서를 꼼꼼히 작성해봅시다.': '선생님이나 나를 소개하는 설명서를 만들어요.',
+      '지혜 부엉이와 7단계 질문에 답하며 나의 진로 흥미 유형과 24명의 위인 중 닮고 싶은 롤 모델을 찾아보아요!': '질문에 답하며 내가 좋아하는 일과 닮고 싶은 인물을 찾아봐요.'
+    };
+    function refreshOldTexts(data) {
+      if (TEXT_UPDATES[data.classNotice]) data.classNotice = TEXT_UPDATES[data.classNotice];
+      data.apps.forEach(app => {
+        if (TEXT_UPDATES[app.desc]) app.desc = TEXT_UPDATES[app.desc];
+        if (app.id === 'role-model' && app.emoji === '🦉') app.emoji = '🌟';
+      });
+      return data;
+    }
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.apps) && (parsed._updatedAt || 0) >= (DEFAULT_DATA._updatedAt || 0)) {
-            if (!Array.isArray(parsed.quickLinks)) {
-              parsed.quickLinks = JSON.parse(JSON.stringify(DEFAULT_DATA.quickLinks || []));
-            }
-            if (!parsed.syncUrl && DEFAULT_DATA.syncUrl) {
-              parsed.syncUrl = DEFAULT_DATA.syncUrl;
-            }
-            return parsed;
-          }
+        const saved = JSON.parse(readStorage(STORAGE_KEY));
+        if (saved && Array.isArray(saved.apps) && (saved._updatedAt || 0) >= (DEFAULT_DATA._updatedAt || 0)) {
+          if (!Array.isArray(saved.quickLinks)) saved.quickLinks = clone(DEFAULT_DATA.quickLinks || []);
+          return refreshOldTexts(saved);
         }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      return refreshOldTexts(clone(DEFAULT_DATA));
     }
+
+    let appState = loadState();
 
     function saveState() {
-      try {
-        appState._updatedAt = Date.now();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-    }
-
-    function buildUpdatedHtml() {
       appState._updatedAt = Date.now();
-      const safeJson = JSON.stringify(appState, null, 2)
-        .replace(/</g, '\\u003c')
-        .replace(/>/g, '\\u003e');
-      return baseHtmlSnapshot.replace(
-        /(<script type="application\/json" id="launcher-data">)[\s\S]*?(<\/script>)/,
-        (_, openTag, closeTag) => `${openTag}\n${safeJson}\n  ${closeTag}`
-      );
+      writeStorage(STORAGE_KEY, JSON.stringify(appState));
     }
 
-    /* ==========================================================
-       3-1. 구글 스프레드시트 실시간 연동 API (CORS-safe text/plain)
-       ========================================================== */
+    // 선생님이 무엇이든 고쳤을 때: 기기에 저장하고, 아직 학생 화면에 반영하지 않았다고 표시
+    function commitChange(message) {
+      appState._dirty = true;
+      saveState();
+      renderAll();
+      updateSaveState();
+      if (message) showToast(message);
+    }
+
     function getSyncUrl() {
-      return String(appState.syncUrl || DEFAULT_DATA.syncUrl || '').trim();
+      return appState.syncOff ? '' : String(appState.syncUrl || DEFAULT_DATA.syncUrl || '').trim();
     }
 
-    function updateSyncBadges() {
-      const url = getSyncUrl();
-      const headerBadge = document.getElementById('sync-status-badge');
-      const modalPill = document.getElementById('sheet-conn-pill');
-      const pushBtn = document.getElementById('btn-sync-push');
-      if (url) {
-        headerBadge?.classList.remove('hidden');
-        if (modalPill) {
-          modalPill.textContent = '● 연결됨';
-          modalPill.className = 'text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-600 text-white';
-        }
-        pushBtn?.classList.remove('hidden');
-      } else {
-        headerBadge?.classList.add('hidden');
-        if (modalPill) {
-          modalPill.textContent = '미연결';
-          modalPill.className = 'text-[11px] font-black px-2.5 py-0.5 rounded-full bg-white text-slate-500 border border-slate-200';
-        }
-        pushBtn?.classList.add('hidden');
+    async function requestSheet(url, options) {
+      const aborter = new AbortController();
+      const timer = setTimeout(() => aborter.abort(), 20000);
+      try {
+        const res = await fetch(url, { ...options, signal: aborter.signal });
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
       }
     }
 
-    async function syncFromSheet(silent = true) {
+    // 반영하지 않은 변경이 있으면 시트 내용으로 덮어쓰지 않음 (force: 선생님이 직접 불러올 때)
+    async function syncFromSheet({ silent = true, force = false } = {}) {
       const url = getSyncUrl();
-      if (!url) return false;
+      if (!url || (appState._dirty && !force)) return false;
+      lastSyncAt = Date.now();
       try {
-        const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {
-          method: 'GET',
-          cache: 'no-store'
-        });
-        const data = await res.json();
+        const data = await requestSheet(`${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
         if (data && data.ok && Array.isArray(data.apps)) {
+          if (appState._dirty && !force) return false; // 불러오는 사이에 고친 내용이 있으면 그대로 둠
           appState.classTitle = data.classTitle || appState.classTitle;
           appState.classNotice = data.classNotice || appState.classNotice;
           appState.apps = data.apps;
-          if (Array.isArray(data.quickLinks)) {
-            appState.quickLinks = data.quickLinks;
-          }
-          appState.syncUrl = url;
+          if (Array.isArray(data.quickLinks)) appState.quickLinks = data.quickLinks;
+          refreshOldTexts(appState);
+          appState._dirty = false;
           saveState();
           renderAll();
-          updateSyncBadges();
-          if (!silent) showToast('☁️ 구글 시트에서 최신 목록을 불러왔어요!');
+          if (isOpen('teacher-modal') && !editingAppId && !editingQuickLinkId) fillTeacherPanel();
+          if (!silent) showToast('구글 시트에서 최신 목록을 불러왔어요.');
           return true;
         }
-      } catch (err) {
-        if (!silent) showToast('⚠️ 시트 연결에 실패했어요. 웹 앱 주소와 [모든 사용자] 배포를 확인해 주세요.');
-      }
+      } catch (err) {}
+      if (!silent) showToast('시트에 연결하지 못했어요. 주소와 배포 설정(모든 사용자)을 확인해 주세요.');
       return false;
     }
 
-    async function postToSheet(payload) {
-      const url = getSyncUrl();
-      if (!url) return { ok: false, error: '구글 시트가 아직 연결되지 않았어요.' };
-      const res = await fetch(url, {
+    function postToSheet(payload) {
+      return requestSheet(getSyncUrl(), {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      return await res.json();
     }
 
     function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
     let toastTimer = null;
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
+      const el = $('toast');
       el.textContent = msg;
-      el.classList.remove('translate-y-24', 'opacity-0');
-      el.classList.add('translate-y-0', 'opacity-100');
+      el.classList.add('is-on');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('translate-y-24', 'opacity-0');
-        el.classList.remove('translate-y-0', 'opacity-100');
-      }, 2800);
+      toastTimer = setTimeout(() => el.classList.remove('is-on'), 3000);
     }
 
-    /* ==========================================================
-       4. 실시간 시계
-       ========================================================== */
+    /* ===== 4. 학생 화면 ===== */
     function updateClock() {
-      const el = document.getElementById('live-clock');
-      if (!el) return;
       const now = new Date();
-      const days = ['일', '월', '화', '수', '목', '금', '토'];
-      const y = now.getFullYear();
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-      const day = days[now.getDay()];
       const hours = now.getHours();
-      const ampm = hours >= 12 ? '오후' : '오전';
-      const h12 = hours % 12 || 12;
-      const min = String(now.getMinutes()).padStart(2, '0');
-      el.textContent = `📅 ${y}년 ${m}월 ${d}일 (${day}) · ${ampm} ${h12}:${min}`;
+      const day = ['일', '월', '화', '수', '목', '금', '토'][now.getDay()];
+      $('live-clock').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${day}요일 · ${hours >= 12 ? '오후' : '오전'} ${hours % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
     }
 
-    /* ==========================================================
-       5. 화면 렌더링 함수
-       ========================================================== */
-    function renderAll() {
-      document.getElementById('class-title').textContent = appState.classTitle;
-      document.getElementById('class-notice').textContent = appState.classNotice;
+    const isReady = app => app.status === 'ready' && String(app.url || '').trim() !== '';
+    const tileHtml = app => `<span class="tile" style="background:var(--tile-${COLOR_LABELS[app.color] ? app.color : 'amber'})" aria-hidden="true">${escapeHTML(app.emoji || '✨')}</span>`;
 
-      renderQuickLinks();
+    function renderAll() {
+      $('class-title').textContent = appState.classTitle;
+      $('class-notice').textContent = appState.classNotice;
+      document.title = appState.classTitle;
       renderFeatured();
       renderCategories();
       renderAppsGrid();
+      renderQuickLinks();
     }
 
-    // 자주 가는 배움터 (바로가기) 렌더링
-    function renderQuickLinks() {
-      const section = document.getElementById('quick-links-section');
-      const grid = document.getElementById('quick-links-grid');
-      const list = (appState.quickLinks || []).filter(q => !q.hidden);
-
-      if (list.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-      section.classList.remove('hidden');
-
-      grid.innerHTML = list.map(q => {
-        const style = COLOR_STYLES[q.color] || COLOR_STYLES.amber;
-        const hasUrl = q.url && q.url.trim() !== '';
-        return `
-          <button type="button" data-ql-id="${escapeHTML(q.id)}"
-            class="px-4 py-2.5 rounded-2xl border-2 font-black text-sm sm:text-base transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2 shadow-sm ${style.pill} ${hasUrl ? '' : 'opacity-75'}">
-            <span class="text-lg sm:text-xl leading-none">${escapeHTML(q.emoji || '🔗')}</span>
-            <span>${escapeHTML(q.title)}</span>
-            <span class="text-[11px] opacity-60">${hasUrl ? '↗' : '⏳'}</span>
-          </button>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('button[data-ql-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const picked = (appState.quickLinks || []).find(q => q.id === btn.dataset.qlId);
-          if (!picked) return;
-          const url = (picked.url || '').trim();
-          if (!url) {
-            SoundFX.playBoing();
-            openInfoModal(
-              picked.emoji || '🔗',
-              `'${picked.title}' 주소를 준비 중이에요!`,
-              '선생님이 관리 모드에서 우리 반 주소를 연결해 주면 바로 들어갈 수 있어요!'
-            );
-            return;
-          }
-          SoundFX.playLaunch();
-          window.open(url, '_blank', 'noopener,noreferrer');
-        });
-      });
-    }
-
-    // 오늘의 대표 앱 배너 렌더링
     function renderFeatured() {
-      const container = document.getElementById('featured-section');
-      const visibleApps = appState.apps.filter(a => !a.hidden);
-      const featured = visibleApps.find(a => a.featured) || visibleApps[0];
-
-      if (!featured) {
-        container.innerHTML = '';
-        return;
-      }
-
-      container.innerHTML = `
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 p-6 sm:p-8 text-white shadow-lg border-4 border-white">
-          <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div class="flex items-start sm:items-center gap-4 sm:gap-6">
-              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/95 flex items-center justify-center text-5xl sm:text-6xl shadow-md shrink-0">
-                ${escapeHTML(featured.emoji)}
-              </div>
-              <div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-black mb-2">
-                  ⭐ 오늘 수업할 대표 앱 · ${escapeHTML(featured.category)}
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-black tracking-tight mb-1.5 drop-shadow-sm">
-                  ${escapeHTML(featured.title)}
-                </h2>
-                <p class="text-sm sm:text-base font-bold text-amber-50 leading-relaxed max-w-2xl break-keep">
-                  ${escapeHTML(featured.desc)}
-                </p>
-              </div>
-            </div>
-            <button type="button" data-launch-id="${escapeHTML(featured.id)}" class="w-full md:w-auto shrink-0 px-7 py-4 rounded-2xl bg-white hover:bg-amber-50 text-orange-600 font-black text-lg shadow-lg transition transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
-              🚀 바로 시작하기
-            </button>
+      const box = $('featured-section');
+      const visible = appState.apps.filter(a => !a.hidden);
+      const app = visible.find(a => a.featured) || visible[0];
+      box.hidden = !app;
+      if (!app) return;
+      box.innerHTML = `
+        <div class="today-info">
+          ${tileHtml(app)}
+          <div>
+            <span class="badge badge-main">오늘의 앱</span>
+            <h2>${escapeHTML(app.title)}</h2>
+            <p class="muted">${escapeHTML(app.desc)}</p>
           </div>
         </div>
-      `;
-
-      container.querySelector('[data-launch-id]').addEventListener('click', () => handleLaunchApp(featured));
+        <button type="button" class="btn btn-main">시작하기</button>`;
+      box.querySelector('button').onclick = () => launchApp(app);
     }
 
-    // 카테고리 필터 탭 렌더링
+    // 앱이 하나라도 있는 종류만 보여 줌
     function renderCategories() {
-      const container = document.getElementById('category-tabs');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = cat === activeCategory;
-        const activeClass = isActive
-          ? 'bg-slate-800 text-white border-slate-800 shadow-sm'
-          : 'bg-white text-slate-600 border-slate-200 hover:border-amber-300 hover:bg-amber-50';
-        return `
-          <button type="button" data-cat="${escapeHTML(cat)}" class="px-4 py-2 rounded-2xl border-2 text-sm font-extrabold transition active:scale-95 ${activeClass}">
-            ${escapeHTML(cat)}
-          </button>
-        `;
-      }).join('');
-
-      container.querySelectorAll('button[data-cat]').forEach(btn => {
-        btn.addEventListener('click', () => {
+      const box = $('category-tabs');
+      const used = CATEGORIES.filter(cat => cat === '전체' || appState.apps.some(a => !a.hidden && a.category === cat));
+      if (!used.includes(activeCategory)) activeCategory = '전체';
+      box.innerHTML = used.map(cat => `<button type="button" class="tab" aria-pressed="${cat === activeCategory}">${escapeHTML(cat)}</button>`).join('');
+      [...box.children].forEach((btn, i) => {
+        btn.onclick = () => {
           SoundFX.playClick();
-          activeCategory = btn.dataset.cat;
+          activeCategory = used[i];
           renderCategories();
           renderAppsGrid();
-        });
+        };
       });
     }
 
-    // 앱 카드 그리드 렌더링
     function renderAppsGrid() {
-      const grid = document.getElementById('apps-grid');
-      const countBadge = document.getElementById('app-count-badge');
+      const list = appState.apps.filter(a => !a.hidden && (activeCategory === '전체' || a.category === activeCategory));
+      const grid = $('apps-grid');
+      $('app-count-badge').textContent = `${list.length}개`;
+      grid.innerHTML = list.length === 0 ? '<p class="card empty muted">아직 앱이 없어요. 곧 만나요!</p>' : list.map(app => `
+        <button type="button" class="card app ${isReady(app) ? '' : 'is-soon'}">
+          ${tileHtml(app)}
+          <span style="min-width:0">
+            <h3>${escapeHTML(app.title)}</h3>
+            <p>${escapeHTML(app.desc)}</p>
+            ${isReady(app) ? '' : '<span class="badge">준비 중</span>'}
+          </span>
+        </button>`).join('');
+      if (list.length > 0) [...grid.children].forEach((btn, i) => { btn.onclick = () => launchApp(list[i]); });
+    }
 
-      const filtered = appState.apps.filter(app => {
-        if (app.hidden) return false;
-        if (activeCategory === '전체') return true;
-        return app.category === activeCategory;
-      });
-
-      countBadge.textContent = `총 ${filtered.length}개의 앱`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white/80 border-2 border-dashed border-slate-300 rounded-3xl p-10 text-center">
-            <div class="text-4xl mb-2">🔍</div>
-            <p class="text-base font-extrabold text-slate-500">이 분류에는 아직 등록된 앱이 없어요!</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(app => {
-        const style = COLOR_STYLES[app.color] || COLOR_STYLES.amber;
-        const isReady = app.status === 'ready' && app.url && app.url.trim() !== '';
-        const statusBadge = isReady
-          ? `<span class="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-700">● 바로 실행</span>`
-          : `<span class="px-2.5 py-1 rounded-full text-xs font-black bg-slate-100 text-slate-500">⏳ 준비 중</span>`;
-
-        return `
-          <article class="group bg-white rounded-3xl border-2 ${style.border} p-5 shadow-sm hover:shadow-xl transition-all duration-200 flex flex-col justify-between gap-4 hover:-translate-y-1">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <div class="w-16 h-16 rounded-2xl ${style.bg} flex items-center justify-center text-4xl shadow-inner group-hover:scale-105 transition">
-                  ${escapeHTML(app.emoji)}
-                </div>
-                <div class="flex flex-col items-end gap-1.5">
-                  ${statusBadge}
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${style.badge}">
-                    ${escapeHTML(app.category)}
-                  </span>
-                </div>
-              </div>
-              <h3 class="text-lg sm:text-xl font-black text-slate-800 mb-1.5 leading-snug">
-                ${escapeHTML(app.title)}
-              </h3>
-              <p class="text-sm font-semibold text-slate-500 leading-relaxed break-keep">
-                ${escapeHTML(app.desc)}
-              </p>
-            </div>
-
-            <button type="button" data-app-id="${escapeHTML(app.id)}" class="w-full py-3 rounded-2xl font-black text-base transition active:scale-95 flex items-center justify-center gap-1.5 ${isReady ? style.btn + ' shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-500'}">
-              ${isReady ? '👉 들어가기' : '🛠️ 곧 만나요'}
-            </button>
-          </article>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('button[data-app-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const picked = appState.apps.find(a => a.id === btn.dataset.appId);
-          if (picked) handleLaunchApp(picked);
-        });
+    function renderQuickLinks() {
+      const list = (appState.quickLinks || []).filter(q => !q.hidden);
+      const box = $('quick-links-grid');
+      $('quick-links-section').hidden = list.length === 0;
+      box.innerHTML = list.map(q => `
+        <button type="button" class="btn"><span class="emoji" aria-hidden="true">${escapeHTML(q.emoji || '🔗')}</span>${escapeHTML(q.title)}${String(q.url || '').trim() ? icon('out') : '<span class="badge">준비 중</span>'}</button>`).join('');
+      [...box.children].forEach((btn, i) => {
+        btn.onclick = () => (String(list[i].url || '').trim() ? openUrl(list[i].url) : showSoon(list[i].title));
       });
     }
 
-    /* ==========================================================
-       6. 앱 실행 처리
-       ========================================================== */
-    function handleLaunchApp(app) {
-      const hasUrl = app.url && app.url.trim() !== '';
-      if (app.status !== 'ready' || !hasUrl) {
-        SoundFX.playBoing();
-        openInfoModal(
-          app.emoji || '🛠️',
-          `'${app.title}' 앱은 준비 중이에요!`,
-          '선생님이 곧 멋지게 완성해서 열어 줄 거예요. 다른 재미있는 앱을 먼저 둘러볼까요?'
-        );
+    function launchApp(app) {
+      if (isReady(app)) openUrl(app.url);
+      else showSoon(app.title);
+    }
+
+    // 웹 주소와 같은 폴더의 파일만 엶 (javascript: 같은 주소는 막음)
+    function openUrl(raw) {
+      const url = String(raw).trim();
+      const isWeb = /^https?:\/\//i.test(url);
+      if (!isWeb && /^[a-z][a-z0-9+.-]*:/i.test(url)) {
+        showToast('열 수 없는 주소예요. 선생님께 알려 주세요.');
         return;
       }
-
       SoundFX.playLaunch();
-      const url = app.url.trim();
-      const isExternal = /^https?:\/\//i.test(url);
-      if (isExternal || window.self !== window.top) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      } else {
-        window.location.href = url;
-      }
+      if (isWeb || window.self !== window.top) window.open(url, '_blank', 'noopener,noreferrer');
+      else window.location.href = url;
     }
 
-    /* ==========================================================
-       7. 공용 안내 모달 제어
-       ========================================================== */
-    const infoModal = document.getElementById('info-modal');
-    function openInfoModal(emoji, title, desc) {
-      document.getElementById('info-modal-emoji').textContent = emoji;
-      document.getElementById('info-modal-title').textContent = title;
-      document.getElementById('info-modal-desc').textContent = desc;
-      infoModal.classList.remove('hidden');
-      infoModal.classList.add('flex');
+    function showSoon(title) {
+      SoundFX.playBoing();
+      $('info-modal-title').textContent = `'${title}', 아직 준비 중이에요`;
+      $('info-modal-desc').textContent = '선생님이 만들고 있어요. 다른 앱을 먼저 해 볼까요?';
+      openModal('info-modal');
     }
 
-    function closeInfoModal() {
-      infoModal.classList.add('hidden');
-      infoModal.classList.remove('flex');
+    /* ===== 5. 창 열고 닫기 ===== */
+    let focusBeforeModal = null;
+    const isOpen = id => $(id).classList.contains('is-open');
+    function openModal(id) {
+      focusBeforeModal = document.activeElement;
+      $(id).classList.add('is-open');
+      const first = $(id).querySelector('input:not([type="checkbox"]), .btn-main');
+      if (id !== 'teacher-modal' && first) setTimeout(() => first.focus(), 60);
+    }
+    function closeModal(id) {
+      $(id).classList.remove('is-open');
+      if (focusBeforeModal && focusBeforeModal.isConnected) focusBeforeModal.focus();
     }
 
-    document.getElementById('btn-close-info').addEventListener('click', () => {
+    /* ===== 6. 선생님 암호 ===== */
+    let logoTaps = 0;
+    let logoTimer = null;
+    $('secret-logo-btn').onclick = () => {
       SoundFX.playClick();
-      closeInfoModal();
-    });
-    infoModal.addEventListener('click', (e) => {
-      if (e.target === infoModal) closeInfoModal();
-    });
-
-    /* ==========================================================
-       8. 선생님 암호 잠금 & 관리 모달 제어
-       ========================================================== */
-    const pinModal = document.getElementById('pin-modal');
-    const pinInput = document.getElementById('pin-input');
-    const pinError = document.getElementById('pin-error');
-    const teacherModal = document.getElementById('teacher-modal');
-
-    // 비밀 문: 🏫 로고를 2.5초 안에 5번 연속 클릭하면 암호창 열기
-    let logoTapCount = 0;
-    let logoTapTimer = null;
-    document.getElementById('secret-logo-btn').addEventListener('click', () => {
-      SoundFX.playClick();
-      logoTapCount++;
-      clearTimeout(logoTapTimer);
-      if (logoTapCount >= 5) {
-        logoTapCount = 0;
+      clearTimeout(logoTimer);
+      if (++logoTaps >= 5) {
+        logoTaps = 0;
         openPinModal();
       } else {
-        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
+        logoTimer = setTimeout(() => { logoTaps = 0; }, 2500);
       }
-    });
-
-    document.getElementById('btn-footer-teacher').addEventListener('click', () => {
-      SoundFX.playClick();
-      openPinModal();
-    });
+    };
+    $('btn-footer-teacher').onclick = openPinModal;
 
     function openPinModal() {
-      pinInput.value = '';
-      pinError.classList.add('hidden');
-      const desc = document.getElementById('pin-modal-desc');
-      desc.textContent = getSyncUrl()
-        ? '구글 시트 [설정]에 저장된 관리자 암호를 입력하세요.'
-        : '초기 관리자 암호(1234)를 입력해 주세요.';
-      pinModal.classList.remove('hidden');
-      pinModal.classList.add('flex');
-      setTimeout(() => pinInput.focus(), 80);
+      $('pin-input').value = '';
+      $('pin-error').hidden = true;
+      $('pin-modal-desc').textContent = getSyncUrl() ? '구글 시트의 [설정]에 적힌 암호를 넣어 주세요.' : '이 기기의 관리자 암호를 넣어 주세요.';
+      openModal('pin-modal');
     }
 
-    function closePinModal() {
-      pinModal.classList.add('hidden');
-      pinModal.classList.remove('flex');
+    function showPinError(msg) {
+      SoundFX.playBoing();
+      $('pin-error').textContent = msg;
+      $('pin-error').hidden = false;
+      $('pin-input').select();
     }
 
-    async function handlePinConfirm() {
-      const entered = pinInput.value.trim();
-      if (!entered) {
-        pinError.textContent = '암호를 입력해 주세요.';
-        pinError.classList.remove('hidden');
-        return;
-      }
-
-      const confirmBtn = document.getElementById('btn-confirm-pin');
-      const url = getSyncUrl();
-      if (url) {
-        confirmBtn.disabled = true;
-        confirmBtn.textContent = '확인 중…';
+    $('pin-form').onsubmit = async e => {
+      e.preventDefault();
+      const entered = $('pin-input').value.trim();
+      const btn = $('btn-confirm-pin');
+      if (!entered) return showPinError('암호를 넣어 주세요.');
+      if (getSyncUrl()) {
+        btn.disabled = true;
+        btn.textContent = '확인 중…';
         try {
-          const result = await postToSheet({ action: 'verifyPin', pin: entered });
-          if (result && result.ok) {
-            verifiedPin = entered;
-            closePinModal();
-            openTeacherModal();
-          } else {
-            SoundFX.playBoing();
-            pinError.textContent = result?.error || '암호가 맞지 않아요.';
-            pinError.classList.remove('hidden');
-          }
-        } catch (e) {
-          SoundFX.playBoing();
-          pinError.textContent = '시트 확인에 실패했어요. 인터넷 연결을 확인해 주세요.';
-          pinError.classList.remove('hidden');
+          const res = await postToSheet({ action: 'verifyPin', pin: entered });
+          if (!res || !res.ok) return showPinError((res && res.error) || '암호가 맞지 않아요.');
+        } catch (err) {
+          return showPinError('확인하지 못했어요. 인터넷 연결을 살펴봐 주세요.');
         } finally {
-          confirmBtn.disabled = false;
-          confirmBtn.textContent = '열기';
+          btn.disabled = false;
+          btn.textContent = '열기';
         }
-      } else {
-        const localSavedPin = localStorage.getItem('class_launcher_local_pin') || LOCAL_FALLBACK_PIN;
-        if (entered === localSavedPin) {
-          verifiedPin = entered;
-          closePinModal();
-          openTeacherModal();
-        } else {
-          SoundFX.playBoing();
-          pinError.textContent = '암호가 맞지 않아요. (초기 암호: 1234)';
-          pinError.classList.remove('hidden');
-        }
+      } else if (entered !== (readStorage('class_launcher_local_pin') || LOCAL_FALLBACK_PIN)) {
+        return showPinError('암호가 맞지 않아요.');
       }
-    }
+      if (!isOpen('pin-modal')) return; // 확인하는 사이에 취소했으면 열지 않음
+      verifiedPin = entered;
+      closeModal('pin-modal');
+      openTeacherModal();
+    };
+    $('btn-cancel-pin').onclick = () => closeModal('pin-modal');
+    $('btn-close-info').onclick = () => closeModal('info-modal');
 
-    document.getElementById('btn-cancel-pin').addEventListener('click', () => {
-      SoundFX.playClick();
-      closePinModal();
-    });
-    document.getElementById('btn-confirm-pin').addEventListener('click', () => {
-      SoundFX.playClick();
-      handlePinConfirm();
-    });
-    pinInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handlePinConfirm();
-    });
-    pinModal.addEventListener('click', (e) => {
-      if (e.target === pinModal) closePinModal();
-    });
-
+    /* ===== 7. 선생님 관리 ===== */
     function openTeacherModal() {
       editingAppId = null;
       editingQuickLinkId = null;
-      document.getElementById('edit-sync-url').value = getSyncUrl();
-      document.getElementById('edit-new-pin').value = '';
-      document.getElementById('edit-class-title').value = appState.classTitle;
-      document.getElementById('edit-class-notice').value = appState.classNotice;
-      updateSyncBadges();
-      renderTeacherQuickLinksList();
-      renderTeacherAppList();
-      teacherModal.classList.remove('hidden');
-      teacherModal.classList.add('flex');
+      showPanel('apps');
+      fillTeacherPanel();
+      openModal('teacher-modal');
     }
 
+    function fillTeacherPanel() {
+      $('edit-sync-url').value = getSyncUrl();
+      $('edit-new-pin').value = '';
+      $('edit-class-title').value = appState.classTitle;
+      $('edit-class-notice').value = appState.classNotice;
+      renderTeacherAppList();
+      renderTeacherLinkList();
+      updateSaveState();
+    }
+
+    function showPanel(name) {
+      document.querySelectorAll('[data-panel]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.panel === name)));
+      document.querySelectorAll('[data-panel-body]').forEach(s => { s.hidden = s.dataset.panelBody !== name; });
+    }
+    document.querySelectorAll('[data-panel]').forEach(b => { b.onclick = () => { SoundFX.playClick(); showPanel(b.dataset.panel); }; });
+
+    // 저장하지 않은 입력이 있는지 (창을 닫기 전에 확인)
+    function hasUnsavedInput() {
+      return Boolean(editingAppId || editingQuickLinkId ||
+        ['new-app-title', 'new-app-desc', 'new-app-url', 'new-ql-title', 'new-ql-url'].some(id => $(id).value.trim()) ||
+        $('edit-class-title').value !== appState.classTitle || $('edit-class-notice').value !== appState.classNotice);
+    }
     function closeTeacherModal() {
+      if (hasUnsavedInput() && !window.confirm('아직 저장하지 않은 입력이 있어요. 그래도 닫을까요?')) return;
+      ['new-app-title', 'new-app-desc', 'new-app-url', 'new-ql-title', 'new-ql-url'].forEach(id => { $(id).value = ''; });
       editingAppId = null;
       editingQuickLinkId = null;
-      teacherModal.classList.add('hidden');
-      teacherModal.classList.remove('flex');
+      closeModal('teacher-modal');
+    }
+    $('btn-close-teacher').onclick = closeTeacherModal;
+
+    function updateSaveState() {
+      const connected = Boolean(getSyncUrl());
+      const el = $('save-state');
+      $('sheet-conn-pill').textContent = connected ? '연결됨' : '연결 안 됨';
+      $('sheet-conn-pill').className = connected ? 'badge badge-mint' : 'badge';
+      $('btn-sync-push').hidden = !connected;
+      $('btn-sync-push').disabled = !appState._dirty;
+      $('btn-discard').hidden = !(connected && appState._dirty);
+      el.className = appState._dirty ? 'is-dirty' : 'is-saved';
+      if (!connected) {
+        el.className = 'muted';
+        el.textContent = '시트를 연결하지 않아 이 기기에만 저장돼요.';
+      } else {
+        el.textContent = appState._dirty ? '아직 학생 화면에 반영하지 않은 변경이 있어요.' : '학생 화면과 같은 상태예요.';
+      }
     }
 
-    // 선생님 관리: 자주 가는 배움터(바로가기) 목록 렌더링 및 수정/순서 변경
-    function renderTeacherQuickLinksList() {
-      const listEl = document.getElementById('teacher-ql-list');
-      const list = appState.quickLinks || [];
+    // 지우기처럼 되돌리기 어려운 단추는 한 번 더 눌러야 실행
+    function confirmTwice(btn, label, run) {
+      if (btn.dataset.sure) return run();
+      const old = btn.innerHTML;
+      btn.dataset.sure = '1';
+      btn.textContent = label;
+      setTimeout(() => {
+        delete btn.dataset.sure;
+        if (btn.isConnected) btn.innerHTML = old;
+      }, 3500);
+    }
 
+    const optionsHtml = (pairs, current) => pairs.map(([value, label]) => `<option value="${escapeHTML(value)}" ${value === current ? 'selected' : ''}>${escapeHTML(label)}</option>`).join('');
+    const categoryPairs = CATEGORIES.slice(1).map(c => [c, c]);
+    const colorPairs = Object.entries(COLOR_LABELS);
+    $('new-app-category').innerHTML = optionsHtml(categoryPairs, '수업 도구');
+    $('new-app-color').innerHTML = optionsHtml(colorPairs, 'amber');
+
+    // 학교 계정 전용 주소는 로그인하지 않은 태블릿에서 열리지 않을 수 있음
+    const urlWarningHtml = url => (/script\.google\.com\/a\/macros\//.test(url || '')
+      ? '<p class="item-warn">학교 계정용 주소예요. 로그인하지 않은 태블릿에서는 열리지 않을 수 있으니 확인해 주세요.</p>' : '');
+
+    // 앱과 바로가기 목록은 같은 방식으로 움직이므로 함수 하나로 처리
+    function renderManageList({ boxId, list, editingId, setEditing, extraActions, formHtml, readForm, emptyText }) {
+      const box = $(boxId);
       if (list.length === 0) {
-        listEl.innerHTML = `<p class="text-xs font-bold text-slate-400 text-center py-3">등록된 바로가기가 없어요. 위에서 추가해 보세요!</p>`;
+        box.innerHTML = `<p class="muted" style="text-align:center;padding:20px 0">${emptyText}</p>`;
         return;
       }
-
-      listEl.innerHTML = list.map((ql, index) => {
-        const isEditing = editingQuickLinkId === ql.id;
+      box.innerHTML = list.map((it, i) => {
+        const editing = editingId === it.id;
         return `
-          <div class="p-3 rounded-2xl border-2 transition ${isEditing ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'} ${ql.hidden && !isEditing ? 'bg-slate-100 opacity-65' : 'bg-white'} space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-xl">${escapeHTML(ql.emoji || '🔗')}</span>
-                <div class="min-w-0">
-                  <div class="text-xs sm:text-sm font-black text-slate-800 truncate">
-                    ${escapeHTML(ql.title)}
-                    ${ql.hidden ? '<span class="ml-1 text-[11px] text-slate-400">(숨김)</span>' : ''}
-                  </div>
-                  <div class="text-[11px] font-semibold text-slate-400 truncate">
-                    ${ql.url ? escapeHTML(ql.url) : '연결 주소 없음 (클릭 시 준비 중 안내)'}
-                  </div>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-1">
-                <button type="button" data-ql-act="up" data-id="${escapeHTML(ql.id)}" ${index === 0 ? 'disabled' : ''} title="위로" class="px-2 py-1 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 disabled:opacity-35">⬆️</button>
-                <button type="button" data-ql-act="down" data-id="${escapeHTML(ql.id)}" ${index === list.length - 1 ? 'disabled' : ''} title="아래로" class="px-2 py-1 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 disabled:opacity-35">⬇️</button>
-                <button type="button" data-ql-act="edit" data-id="${escapeHTML(ql.id)}" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${isEditing ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'}">✏️ 수정</button>
-                <button type="button" data-ql-act="hide" data-id="${escapeHTML(ql.id)}" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">${ql.hidden ? '👁️ 보이기' : '🙈 숨김'}</button>
-                <button type="button" data-ql-act="del" data-id="${escapeHTML(ql.id)}" class="px-2.5 py-1 rounded-lg text-xs font-extrabold border bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100">🗑️</button>
+          <div class="item ${it.hidden ? 'is-hidden' : ''} ${editing ? 'is-editing' : ''}" data-id="${escapeHTML(it.id)}">
+            <div class="item-top">
+              <span class="emoji">${escapeHTML(it.emoji || '🔗')}</span>
+              <div style="flex:1;min-width:0">
+                <p class="item-name">${escapeHTML(it.title)} ${it.featured ? '<span class="badge badge-main">오늘의 앱</span>' : ''} ${it.hidden ? '<span class="badge">숨김</span>' : ''}</p>
+                <p class="item-url">${it.category ? `${escapeHTML(it.category)} · ` : ''}${it.url ? escapeHTML(it.url) : '주소 없음 (준비 중)'}</p>
               </div>
             </div>
-
-            ${isEditing ? `
-            <div class="pt-2.5 border-t border-emerald-200 grid grid-cols-1 sm:grid-cols-12 gap-2">
-              <div class="sm:col-span-5">
-                <label class="block text-[11px] font-extrabold text-slate-500 mb-0.5">사이트 이름 *</label>
-                <input type="text" data-ql-field="title" value="${escapeHTML(ql.title)}" class="w-full px-3 py-1.5 rounded-xl border border-emerald-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white">
-              </div>
-              <div class="sm:col-span-3">
-                <label class="block text-[11px] font-extrabold text-slate-500 mb-0.5">이모지</label>
-                <input type="text" data-ql-field="emoji" value="${escapeHTML(ql.emoji || '🔗')}" class="w-full px-3 py-1.5 rounded-xl border border-emerald-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white text-center">
-              </div>
-              <div class="sm:col-span-4">
-                <label class="block text-[11px] font-extrabold text-slate-500 mb-0.5">버튼 색상</label>
-                <select data-ql-field="color" class="w-full px-2.5 py-1.5 rounded-xl border border-emerald-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white">
-                  ${Object.entries(COLOR_LABELS).map(([k, lbl]) => `<option value="${k}" ${ql.color === k ? 'selected' : ''}>${lbl}</option>`).join('')}
-                </select>
-              </div>
-              <div class="sm:col-span-12">
-                <label class="block text-[11px] font-extrabold text-slate-500 mb-0.5">연결 주소 (URL)</label>
-                <input type="url" data-ql-field="url" value="${escapeHTML(ql.url || '')}" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl border border-emerald-300 focus:border-emerald-500 outline-none text-xs font-bold bg-white">
-              </div>
-              <div class="sm:col-span-12 flex justify-end gap-2 pt-1">
-                <button type="button" data-ql-act="cancel" data-id="${escapeHTML(ql.id)}" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-extrabold">취소</button>
-                <button type="button" data-ql-act="save" data-id="${escapeHTML(ql.id)}" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">💾 수정 저장</button>
-              </div>
-            </div>
-            ` : ''}
-          </div>
-        `;
+            ${urlWarningHtml(it.url)}
+            ${editing ? `<div class="item-form"><div class="grid2">${formHtml(it)}</div><div class="form-end"><button type="button" class="btn btn-sm" data-act="cancel">취소</button><button type="button" class="btn btn-sm btn-main" data-act="save">저장</button></div></div>` : `
+            <div class="item-actions">
+              <button type="button" class="btn btn-sm" data-act="up" aria-label="위로" ${i === 0 ? 'disabled' : ''}>${icon('up')}</button>
+              <button type="button" class="btn btn-sm" data-act="down" aria-label="아래로" ${i === list.length - 1 ? 'disabled' : ''}>${icon('down')}</button>
+              <button type="button" class="btn btn-sm" data-act="edit">수정</button>
+              ${extraActions ? extraActions(it) : ''}
+              <button type="button" class="btn btn-sm" data-act="hide">${it.hidden ? '보이기' : '숨기기'}</button>
+              <button type="button" class="btn btn-sm btn-danger" data-act="del">삭제</button>
+            </div>`}
+          </div>`;
       }).join('');
 
-      listEl.querySelectorAll('button[data-ql-act]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          SoundFX.playClick();
-          const id = btn.dataset.id;
-          const act = btn.dataset.qlAct;
-          const idx = appState.quickLinks.findIndex(q => q.id === id);
-
-          if (act === 'edit') {
-            editingQuickLinkId = (editingQuickLinkId === id) ? null : id;
-            renderTeacherQuickLinksList();
-            return;
-          } else if (act === 'cancel') {
-            editingQuickLinkId = null;
-            renderTeacherQuickLinksList();
-            return;
-          } else if (act === 'save' && idx >= 0) {
-            const box = btn.closest('div.p-3');
-            const t = box.querySelector('[data-ql-field="title"]').value.trim();
-            const em = box.querySelector('[data-ql-field="emoji"]').value.trim() || '🔗';
-            const col = box.querySelector('[data-ql-field="color"]').value;
-            const u = box.querySelector('[data-ql-field="url"]').value.trim();
-            if (!t) { showToast('⚠️ 사이트 이름을 입력해 주세요!'); return; }
-            appState.quickLinks[idx] = { ...appState.quickLinks[idx], title: t, emoji: em, color: col, url: u };
-            editingQuickLinkId = null;
-            showToast('✅ 바로가기를 수정했어요!');
-          } else if (act === 'up' && idx > 0) {
-            [appState.quickLinks[idx - 1], appState.quickLinks[idx]] = [appState.quickLinks[idx], appState.quickLinks[idx - 1]];
-          } else if (act === 'down' && idx >= 0 && idx < appState.quickLinks.length - 1) {
-            [appState.quickLinks[idx + 1], appState.quickLinks[idx]] = [appState.quickLinks[idx], appState.quickLinks[idx + 1]];
-          } else if (act === 'hide' && idx >= 0) {
-            appState.quickLinks[idx].hidden = !appState.quickLinks[idx].hidden;
-          } else if (act === 'del') {
-            appState.quickLinks = appState.quickLinks.filter(q => q.id !== id);
-            if (editingQuickLinkId === id) editingQuickLinkId = null;
-            showToast('🗑️ 바로가기를 삭제했어요!');
-          }
-          saveState();
-          renderAll();
-          renderTeacherQuickLinksList();
-        });
-      });
+      box.onclick = e => {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        SoundFX.playClick();
+        const row = btn.closest('.item');
+        const i = list.findIndex(x => x.id === row.dataset.id);
+        const item = list[i];
+        const act = btn.dataset.act;
+        if (act === 'edit' || act === 'cancel') {
+          setEditing(act === 'edit' ? item.id : null);
+        } else if (act === 'save') {
+          const values = Object.fromEntries([...row.querySelectorAll('[data-field]')].map(f => [f.dataset.field, f.value.trim()]));
+          const error = readForm(values);
+          if (error) return showToast(error);
+          Object.assign(item, values);
+          setEditing(null);
+          commitChange('수정했어요.');
+        } else if (act === 'up' || act === 'down') {
+          const to = act === 'up' ? i - 1 : i + 1;
+          [list[i], list[to]] = [list[to], list[i]];
+          commitChange();
+        } else if (act === 'feature') {
+          list.forEach(x => { x.featured = x.id === item.id; });
+          commitChange('오늘의 앱을 바꿨어요.');
+        } else if (act === 'hide') {
+          item.hidden = !item.hidden;
+          commitChange(item.hidden ? '학생 화면에서 숨겼어요.' : '학생 화면에 보이게 했어요.');
+        } else if (act === 'del') {
+          confirmTwice(btn, '한 번 더 누르면 삭제', () => {
+            list.splice(i, 1);
+            commitChange('삭제했어요.');
+            box.onRender();
+          });
+          return;
+        }
+        box.onRender();
+      };
     }
-
-    // 새 바로가기 추가
-    document.getElementById('btn-add-ql').addEventListener('click', () => {
-      SoundFX.playClick();
-      const title = document.getElementById('new-ql-title').value.trim();
-      const emoji = document.getElementById('new-ql-emoji').value.trim() || '🔗';
-      const color = document.getElementById('new-ql-color').value;
-      const url = document.getElementById('new-ql-url').value.trim();
-      if (!title) {
-        showToast('⚠️ 추가할 사이트 이름을 입력해 주세요!');
-        return;
-      }
-      if (!Array.isArray(appState.quickLinks)) appState.quickLinks = [];
-      appState.quickLinks.push({
-        id: 'ql-' + Date.now(),
-        title,
-        emoji,
-        url,
-        color,
-        hidden: false
-      });
-      document.getElementById('new-ql-title').value = '';
-      document.getElementById('new-ql-url').value = '';
-      saveState();
-      renderAll();
-      renderTeacherQuickLinksList();
-      showToast('⚡ 새 바로가기를 추가했어요!');
-    });
 
     function renderTeacherAppList() {
-      const listEl = document.getElementById('teacher-app-list');
-      listEl.innerHTML = appState.apps.map((app, index) => {
-        const isEditing = editingAppId === app.id;
-        return `
-        <div class="p-3.5 rounded-2xl border-2 transition ${isEditing ? 'border-indigo-400 bg-indigo-50/40' : 'border-slate-200'} ${app.hidden && !isEditing ? 'bg-slate-100 opacity-65' : 'bg-white'} space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-2xl">${escapeHTML(app.emoji)}</span>
-              <div class="min-w-0">
-                <div class="text-sm font-black text-slate-800 truncate">
-                  ${escapeHTML(app.title)}
-                  ${app.featured ? '<span class="ml-1 text-xs text-amber-600">★대표</span>' : ''}
-                  ${app.hidden ? '<span class="ml-1 text-xs text-slate-400">(숨김)</span>' : ''}
-                </div>
-                <div class="text-xs font-semibold text-slate-400 truncate">
-                  ${escapeHTML(app.category)} · ${app.url ? escapeHTML(app.url) : '연결 주소 없음 (준비 중)'}
-                </div>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-1">
-              <button type="button" data-action="move-up" data-id="${escapeHTML(app.id)}" ${index === 0 ? 'disabled' : ''} title="위로 이동" class="px-2 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 disabled:opacity-35">
-                ⬆️
-              </button>
-              <button type="button" data-action="move-down" data-id="${escapeHTML(app.id)}" ${index === appState.apps.length - 1 ? 'disabled' : ''} title="아래로 이동" class="px-2 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 disabled:opacity-35">
-                ⬇️
-              </button>
-              <button type="button" data-action="edit" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border ${isEditing ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'}">
-                ✏️ 수정
-              </button>
-              <button type="button" data-action="feature" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border ${app.featured ? 'bg-amber-400 text-white border-amber-400' : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'}">
-                ⭐ 대표
-              </button>
-              <button type="button" data-action="toggle-hide" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
-                ${app.hidden ? '👁️ 보이기' : '🙈 숨기기'}
-              </button>
-              <button type="button" data-action="delete" data-id="${escapeHTML(app.id)}" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100">
-                🗑️ 삭제
-              </button>
-            </div>
-          </div>
-
-          ${isEditing ? `
-          <div class="pt-3 border-t border-indigo-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">앱 이름 *</label>
-              <input type="text" data-edit-field="title" value="${escapeHTML(app.title)}" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
-            </div>
-            <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">아이콘 (이모지)</label>
-              <input type="text" data-edit-field="emoji" value="${escapeHTML(app.emoji)}" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">학생용 쉬운 설명 *</label>
-              <input type="text" data-edit-field="desc" value="${escapeHTML(app.desc)}" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">연결 주소 (URL 또는 HTML 파일명 · 비우면 '준비 중')</label>
-              <input type="text" data-edit-field="url" value="${escapeHTML(app.url || '')}" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
-            </div>
-            <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">분류 (카테고리)</label>
-              <select data-edit-field="category" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
-                ${CATEGORIES.filter(c => c !== '전체').map(c => `<option value="${c}" ${app.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-extrabold text-slate-500 mb-1">카드 색상</label>
-              <select data-edit-field="color" class="w-full px-3 py-2 rounded-xl border border-indigo-200 focus:border-indigo-500 outline-none text-xs font-bold bg-white">
-                ${Object.entries(COLOR_LABELS).map(([k, lbl]) => `<option value="${k}" ${app.color === k ? 'selected' : ''}>${lbl}</option>`).join('')}
-              </select>
-            </div>
-            <div class="sm:col-span-2 flex justify-end gap-2 pt-1">
-              <button type="button" data-action="cancel-edit" data-id="${escapeHTML(app.id)}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-extrabold hover:bg-slate-50">
-                취소
-              </button>
-              <button type="button" data-action="save-edit" data-id="${escapeHTML(app.id)}" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">
-                💾 수정 내용 저장
-              </button>
-            </div>
-          </div>
-          ` : ''}
-        </div>
-      `;
-      }).join('');
-
-      listEl.querySelectorAll('button[data-action]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          SoundFX.playClick();
-          const id = btn.dataset.id;
-          const action = btn.dataset.action;
-          const idx = appState.apps.findIndex(a => a.id === id);
-
-          if (action === 'edit') {
-            editingAppId = (editingAppId === id) ? null : id;
-            renderTeacherAppList();
-            return;
-          } else if (action === 'cancel-edit') {
-            editingAppId = null;
-            renderTeacherAppList();
-            return;
-          } else if (action === 'save-edit' && idx >= 0) {
-            const card = btn.closest('div.p-3\\.5');
-            const newTitle = card.querySelector('[data-edit-field="title"]').value.trim();
-            const newEmoji = card.querySelector('[data-edit-field="emoji"]').value.trim() || '✨';
-            const newDesc = card.querySelector('[data-edit-field="desc"]').value.trim();
-            const newUrl = card.querySelector('[data-edit-field="url"]').value.trim();
-            const newCat = card.querySelector('[data-edit-field="category"]').value;
-            const newColor = card.querySelector('[data-edit-field="color"]').value;
-
-            if (!newTitle || !newDesc) {
-              showToast('⚠️ 앱 이름과 설명을 입력해 주세요!');
-              return;
-            }
-            const target = appState.apps[idx];
-            target.title = newTitle;
-            target.emoji = newEmoji;
-            target.desc = newDesc;
-            target.url = newUrl;
-            target.category = newCat;
-            target.color = newColor;
-            target.status = newUrl ? 'ready' : 'soon';
-            editingAppId = null;
-            showToast('✅ 앱 정보를 수정했어요!');
-          } else if (action === 'move-up' && idx > 0) {
-            [appState.apps[idx - 1], appState.apps[idx]] = [appState.apps[idx], appState.apps[idx - 1]];
-            showToast('⬆️ 앱 순서를 위로 올렸어요!');
-          } else if (action === 'move-down' && idx >= 0 && idx < appState.apps.length - 1) {
-            [appState.apps[idx + 1], appState.apps[idx]] = [appState.apps[idx], appState.apps[idx + 1]];
-            showToast('⬇️ 앱 순서를 아래로 내렸어요!');
-          } else if (action === 'feature') {
-            appState.apps.forEach(a => { a.featured = (a.id === id); });
-            showToast('⭐ 오늘의 대표 수업 앱을 변경했어요!');
-          } else if (action === 'toggle-hide' && idx >= 0) {
-            appState.apps[idx].hidden = !appState.apps[idx].hidden;
-            showToast('👁️ 앱 표시 상태를 변경했어요!');
-          } else if (action === 'delete') {
-            appState.apps = appState.apps.filter(a => a.id !== id);
-            if (editingAppId === id) editingAppId = null;
-            showToast('🗑️ 목록에서 앱을 삭제했어요!');
-          }
-          saveState();
-          renderAll();
-          renderTeacherAppList();
-        });
+      $('teacher-app-list').onRender = renderTeacherAppList;
+      renderManageList({
+        boxId: 'teacher-app-list', list: appState.apps, editingId: editingAppId, emptyText: '등록한 앱이 없어요. 위에서 추가해 보세요.',
+        setEditing: id => { editingAppId = id; },
+        extraActions: it => (it.featured ? '' : '<button type="button" class="btn btn-sm" data-act="feature">오늘의 앱으로</button>'),
+        formHtml: it => `
+          <label class="field">앱 이름<input data-field="title" value="${escapeHTML(it.title)}"></label>
+          <label class="field">아이콘 이모지<input data-field="emoji" value="${escapeHTML(it.emoji)}"></label>
+          <label class="field wide">학생에게 보일 설명<input data-field="desc" value="${escapeHTML(it.desc)}"></label>
+          <label class="field wide">연결 주소 (비워 두면 '준비 중')<input data-field="url" value="${escapeHTML(it.url)}"></label>
+          <label class="field">종류<select data-field="category">${optionsHtml(categoryPairs, it.category)}</select></label>
+          <label class="field">아이콘 배경색<select data-field="color">${optionsHtml(colorPairs, it.color)}</select></label>`,
+        readForm: v => {
+          if (!v.title || !v.desc) return '앱 이름과 설명을 써 주세요.';
+          v.emoji = v.emoji || '✨';
+          v.status = v.url ? 'ready' : 'soon';
+          return '';
+        }
       });
     }
 
-    document.getElementById('btn-close-teacher').addEventListener('click', () => {
-      SoundFX.playClick();
-      closeTeacherModal();
-    });
-    teacherModal.addEventListener('click', (e) => {
-      if (e.target === teacherModal) closeTeacherModal();
-    });
-
-    // 구글 시트 URL 연결 및 즉시 불러오기
-    document.getElementById('btn-save-sync-url').addEventListener('click', async () => {
-      SoundFX.playClick();
-      const url = document.getElementById('edit-sync-url').value.trim();
-      appState.syncUrl = url;
-      saveState();
-      updateSyncBadges();
-      if (!url) {
-        showToast('🔌 구글 시트 연결을 해제했어요.');
-        return;
-      }
-      const ok = await syncFromSheet(false);
-      if (ok) {
-        document.getElementById('edit-class-title').value = appState.classTitle;
-        document.getElementById('edit-class-notice').value = appState.classNotice;
-        renderTeacherQuickLinksList();
-        renderTeacherAppList();
-      }
-    });
-
-    // 관리자 암호 변경
-    document.getElementById('btn-change-pin').addEventListener('click', async () => {
-      SoundFX.playClick();
-      const newPin = document.getElementById('edit-new-pin').value.trim();
-      if (newPin.length < 4) {
-        showToast('⚠️ 새 암호는 4자리 이상으로 입력해 주세요.');
-        return;
-      }
-      if (getSyncUrl()) {
-        try {
-          const res = await postToSheet({ action: 'changePin', pin: verifiedPin, newPin });
-          if (res && res.ok) {
-            verifiedPin = newPin;
-            document.getElementById('edit-new-pin').value = '';
-            showToast('🔐 구글 시트의 관리자 암호를 변경했어요!');
-          } else {
-            showToast('⚠️ ' + (res?.error || '암호 변경에 실패했어요.'));
-          }
-        } catch (e) {
-          showToast('⚠️ 시트 통신 오류가 발생했어요.');
+    function renderTeacherLinkList() {
+      if (!Array.isArray(appState.quickLinks)) appState.quickLinks = [];
+      $('teacher-ql-list').onRender = renderTeacherLinkList;
+      renderManageList({
+        boxId: 'teacher-ql-list', list: appState.quickLinks, editingId: editingQuickLinkId, emptyText: '등록한 바로가기가 없어요.',
+        setEditing: id => { editingQuickLinkId = id; },
+        formHtml: it => `
+          <label class="field">사이트 이름<input data-field="title" value="${escapeHTML(it.title)}"></label>
+          <label class="field">아이콘 이모지<input data-field="emoji" value="${escapeHTML(it.emoji)}"></label>
+          <label class="field wide">연결 주소<input data-field="url" value="${escapeHTML(it.url)}"></label>`,
+        readForm: v => {
+          if (!v.title) return '사이트 이름을 써 주세요.';
+          v.emoji = v.emoji || '🔗';
+          return '';
         }
-      } else {
-        localStorage.setItem('class_launcher_local_pin', newPin);
-        verifiedPin = newPin;
-        document.getElementById('edit-new-pin').value = '';
-        showToast('🔐 이 브라우저의 관리자 암호를 변경했어요!');
-      }
-    });
+      });
+    }
 
-    // 구글 시트에 현재 학급 정보, 바로가기, 앱 목록 실시간 저장
-    document.getElementById('btn-sync-push').addEventListener('click', async () => {
-      SoundFX.playClick();
-      const btn = document.getElementById('btn-sync-push');
-      const oldText = btn.textContent;
+    $('btn-add-app').onclick = () => {
+      const title = $('new-app-title').value.trim();
+      const desc = $('new-app-desc').value.trim();
+      const url = $('new-app-url').value.trim();
+      const featured = $('new-app-featured').checked;
+      if (!title || !desc) return showToast('앱 이름과 설명을 써 주세요.');
+      if (featured) appState.apps.forEach(a => { a.featured = false; });
+      appState.apps.unshift({
+        id: `app-${Date.now()}`, title, desc, url, featured,
+        emoji: $('new-app-emoji').value.trim() || '✨',
+        category: $('new-app-category').value,
+        color: $('new-app-color').value,
+        status: url ? 'ready' : 'soon',
+        hidden: false
+      });
+      ['new-app-title', 'new-app-desc', 'new-app-url'].forEach(id => { $(id).value = ''; });
+      $('new-app-featured').checked = false;
+      $('new-app-box').open = false;
+      commitChange('새 앱을 추가했어요.');
+      renderTeacherAppList();
+    };
+
+    $('btn-add-ql').onclick = () => {
+      const title = $('new-ql-title').value.trim();
+      if (!title) return showToast('사이트 이름을 써 주세요.');
+      appState.quickLinks.push({ id: `ql-${Date.now()}`, title, emoji: $('new-ql-emoji').value.trim() || '🔗', url: $('new-ql-url').value.trim(), color: 'amber', hidden: false });
+      ['new-ql-title', 'new-ql-url'].forEach(id => { $(id).value = ''; });
+      $('new-ql-box').open = false;
+      commitChange('새 바로가기를 추가했어요.');
+      renderTeacherLinkList();
+    };
+
+    $('btn-save-info').onclick = () => {
+      const title = $('edit-class-title').value.trim();
+      const notice = $('edit-class-notice').value.trim();
+      if (!title || !notice) return showToast('학급 이름과 안내를 모두 써 주세요.');
+      appState.classTitle = title;
+      appState.classNotice = notice;
+      commitChange('안내를 저장했어요.');
+      fillTeacherPanel();
+    };
+
+    $('btn-sync-push').onclick = async () => {
+      if (hasUnsavedInput() && !window.confirm('아직 저장하지 않은 입력은 빼고 반영할까요?')) return;
+      const btn = $('btn-sync-push');
+      const stamp = appState._updatedAt;
       btn.disabled = true;
-      btn.textContent = '☁️ 시트에 저장 중…';
+      btn.textContent = '반영하는 중…';
       try {
         const res = await postToSheet({
           action: 'saveAll',
           pin: verifiedPin,
-          data: {
-            classTitle: appState.classTitle,
-            classNotice: appState.classNotice,
-            quickLinks: appState.quickLinks || [],
-            apps: appState.apps
-          }
+          data: { classTitle: appState.classTitle, classNotice: appState.classNotice, quickLinks: appState.quickLinks || [], apps: appState.apps }
         });
-        if (res && res.ok) {
-          SoundFX.playLaunch();
-          showToast('🎉 구글 시트에 저장 완료! 이제 모든 학생 화면에 실시간 반영돼요!');
-        } else {
-          showToast('⚠️ ' + (res?.error || '저장에 실패했어요. 암호를 다시 확인해 주세요.'));
+        if (!res || !res.ok) throw new Error((res && res.error) || '');
+        // 보내는 사이에 또 고쳤으면 그 변경은 아직 반영되지 않은 것으로 남김
+        if (appState._updatedAt === stamp) {
+          appState._dirty = false;
+          saveState();
         }
-      } catch (e) {
-        showToast('⚠️ 시트 저장에 실패했어요. 웹 앱 배포 설정을 확인해 주세요.');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = oldText;
+        SoundFX.playLaunch();
+        showToast('반영했어요. 학생이 화면을 다시 열면 바뀌어요.');
+      } catch (err) {
+        showToast(err.message && err.name === 'Error' ? err.message : '반영하지 못했어요. 인터넷 연결을 살펴봐 주세요.');
+      }
+      btn.textContent = '학생 화면에 반영';
+      updateSaveState();
+    };
+
+    $('btn-discard').onclick = e => confirmTwice(e.currentTarget, '한 번 더 누르면 취소', async () => {
+      const ok = await syncFromSheet({ silent: false, force: true });
+      if (ok) {
+        editingAppId = null;
+        editingQuickLinkId = null;
+        fillTeacherPanel();
       }
     });
 
-    // 학급 정보 저장
-    document.getElementById('btn-save-info').addEventListener('click', () => {
-      SoundFX.playClick();
-      const title = document.getElementById('edit-class-title').value.trim();
-      const notice = document.getElementById('edit-class-notice').value.trim();
-      if (title) appState.classTitle = title;
-      if (notice) appState.classNotice = notice;
+    $('btn-save-sync-url').onclick = async () => {
+      const url = $('edit-sync-url').value.trim();
+      if (url && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) return showToast('https://script.google.com 으로 시작해 /exec 로 끝나는 주소를 넣어 주세요.');
+      if (url && appState._dirty && !window.confirm('반영하지 않은 변경이 사라지고 시트 내용으로 바뀌어요. 계속할까요?')) return;
+      appState.syncUrl = url;
+      appState.syncOff = !url;
       saveState();
-      renderAll();
-      showToast('💾 학급 이름과 오늘 안내를 저장했어요!');
-    });
+      updateSaveState();
+      if (!url) return showToast('구글 시트 연결을 껐어요.');
+      if (await syncFromSheet({ silent: false, force: true })) fillTeacherPanel();
+    };
 
-    // 새 앱 추가
-    document.getElementById('btn-add-app').addEventListener('click', () => {
-      SoundFX.playClick();
-      const title = document.getElementById('new-app-title').value.trim();
-      const emoji = document.getElementById('new-app-emoji').value.trim() || '✨';
-      const desc = document.getElementById('new-app-desc').value.trim();
-      const url = document.getElementById('new-app-url').value.trim();
-      const category = document.getElementById('new-app-category').value;
-      const featured = document.getElementById('new-app-featured').checked;
-
-      if (!title || !desc) {
-        showToast('⚠️ 앱 이름과 학생용 쉬운 설명을 입력해 주세요!');
-        return;
+    $('btn-change-pin').onclick = async () => {
+      const newPin = $('edit-new-pin').value.trim();
+      if (newPin.length < 4) return showToast('새 암호는 4자리 이상으로 정해 주세요.');
+      if (getSyncUrl()) {
+        try {
+          const res = await postToSheet({ action: 'changePin', pin: verifiedPin, newPin });
+          if (!res || !res.ok) return showToast((res && res.error) || '암호를 바꾸지 못했어요.');
+        } catch (e) {
+          return showToast('암호를 바꾸지 못했어요. 인터넷 연결을 살펴봐 주세요.');
+        }
+      } else {
+        writeStorage('class_launcher_local_pin', newPin);
       }
+      verifiedPin = newPin;
+      $('edit-new-pin').value = '';
+      showToast('암호를 바꿨어요.');
+    };
 
-      if (featured) {
-        appState.apps.forEach(a => { a.featured = false; });
-      }
-
-      const colors = Object.keys(COLOR_STYLES);
-      const randomColor = colors[appState.apps.length % colors.length];
-
-      appState.apps.unshift({
-        id: 'app-' + Date.now(),
-        title,
-        desc,
-        emoji,
-        category,
-        url,
-        color: randomColor,
-        featured,
-        status: url ? 'ready' : 'soon',
-        hidden: false
-      });
-
-      document.getElementById('new-app-title').value = '';
-      document.getElementById('new-app-desc').value = '';
-      document.getElementById('new-app-url').value = '';
-      document.getElementById('new-app-featured').checked = false;
-
-      saveState();
-      renderAll();
-      renderTeacherAppList();
-      showToast('🎉 새 수업 앱이 목록에 추가되었어요!');
+    $('btn-reset-default').onclick = e => confirmTwice(e.currentTarget, '한 번 더 누르면 되돌리기', () => {
+      const { syncUrl, syncOff } = appState;
+      appState = Object.assign(refreshOldTexts(clone(DEFAULT_DATA)), { syncUrl, syncOff });
+      editingAppId = null;
+      editingQuickLinkId = null;
+      commitChange('이 파일에 들어 있는 처음 목록으로 되돌렸어요.');
+      fillTeacherPanel();
     });
 
-    // 기본 템플릿으로 초기화
-    document.getElementById('btn-reset-default').addEventListener('click', () => {
-      SoundFX.playClick();
-      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      saveState();
-      renderAll();
-      openTeacherModal();
-      showToast('🔄 이 파일에 저장된 기본값으로 되돌렸어요!');
-    });
+    function buildUpdatedHtml() {
+      const { _dirty, ...data } = appState;
+      data._updatedAt = Date.now();
+      const json = JSON.stringify(data, null, 2).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+      return baseHtmlSnapshot
+        .replace(/<html[^>]*>/, '<html lang="ko">')
+        .replace(/(<script type="application\/json" id="launcher-data">)[\s\S]*?(<\/script>)/, (_, open, close) => `${open}\n${json}\n  ${close}`);
+    }
 
-    // 완성된 index.html 파일 다운로드
-    document.getElementById('btn-download-html').addEventListener('click', () => {
-      SoundFX.playLaunch();
-      const fullHtml = buildUpdatedHtml();
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
+    $('btn-download-html').onclick = () => {
+      const url = URL.createObjectURL(new Blob([buildUpdatedHtml()], { type: 'text/html;charset=utf-8' }));
       const a = document.createElement('a');
       a.href = url;
       a.download = 'index.html';
       document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
+      a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
-      showToast('💾 완성된 index.html 파일이 저장되었어요! GitHub에 그대로 올려주세요.');
-    });
+      showToast('index.html 파일을 저장했어요.');
+    };
 
-    // 전체 HTML 코드 복사
-    document.getElementById('btn-copy-full-html').addEventListener('click', () => {
-      SoundFX.playClick();
-      const fullHtml = buildUpdatedHtml();
-      const textarea = document.createElement('textarea');
-      textarea.value = fullHtml;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
+    $('btn-copy-full-html').onclick = async () => {
+      const html = buildUpdatedHtml();
       try {
-        document.execCommand('copy');
-        showToast('📋 전체 HTML 코드가 복사되었어요! 구글 사이트에 Ctrl+A 후 Ctrl+V 하세요.');
+        await navigator.clipboard.writeText(html);
+        showToast('전체 코드를 복사했어요.');
       } catch (e) {
-        showToast('⚠️ 복사에 실패했어요. [index.html 파일 저장] 버튼을 이용해 주세요.');
+        const area = document.createElement('textarea');
+        area.value = html;
+        area.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        showToast(ok ? '전체 코드를 복사했어요.' : "복사하지 못했어요. 'index.html 저장'을 써 주세요.");
       }
-      document.body.removeChild(textarea);
-    });
+    };
 
-    /* ==========================================================
-       9. 헤더 버튼 (소리 토글 & 전체화면)
-       ========================================================== */
-    const btnSound = document.getElementById('btn-sound');
-    btnSound.addEventListener('click', () => {
+    /* ===== 8. 소리 · 밝기 · 전체 화면 ===== */
+    function updateSoundButton() {
+      $('btn-sound').innerHTML = `${icon(SoundFX.muted ? 'mute' : 'sound')}<span>${SoundFX.muted ? '소리 꺼짐' : '소리 켜짐'}</span>`;
+    }
+    $('btn-sound').onclick = () => {
       SoundFX.muted = !SoundFX.muted;
-      btnSound.textContent = SoundFX.muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐';
-      if (!SoundFX.muted) SoundFX.playClick();
-    });
-
-    const btnFullscreen = document.getElementById('btn-fullscreen');
-    btnFullscreen.addEventListener('click', () => {
+      writeStorage(SOUND_KEY, SoundFX.muted ? '1' : '0');
+      updateSoundButton();
       SoundFX.playClick();
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {
-          showToast('💡 구글 사이트 화면에서는 브라우저 확대 기능을 이용해 주세요!');
-        });
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+    };
+
+    const isDark = () => document.documentElement.dataset.theme === 'dark';
+    function updateThemeButton() {
+      $('btn-theme').innerHTML = `${icon(isDark() ? 'sun' : 'moon')}<span>${isDark() ? '밝게' : '어둡게'}</span>`;
+    }
+    $('btn-theme').onclick = () => {
+      SoundFX.playClick();
+      document.documentElement.dataset.theme = isDark() ? 'light' : 'dark';
+      writeStorage(THEME_KEY, document.documentElement.dataset.theme);
+      updateThemeButton();
+    };
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (readStorage(THEME_KEY)) return; // 직접 고른 적이 있으면 그 선택을 지킴
+      document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+      updateThemeButton();
     });
 
+    const canFullscreen = Boolean(document.documentElement.requestFullscreen);
+    $('btn-fullscreen').hidden = !canFullscreen;
+    $('btn-fullscreen').onclick = () => {
+      SoundFX.playClick();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else document.documentElement.requestFullscreen().catch(() => showToast('이 화면에서는 전체 화면을 쓸 수 없어요.'));
+    };
     document.addEventListener('fullscreenchange', () => {
-      btnFullscreen.textContent = document.fullscreenElement ? '🗗 창 모드' : '🖥️ 전체화면';
+      $('btn-fullscreen').querySelector('span').textContent = document.fullscreenElement ? '작게 보기' : '전체 화면';
     });
 
-    /* ==========================================================
-       10. 초기화 실행
-       ========================================================== */
+    /* ===== 9. 시작 ===== */
+    const closers = { 'info-modal': () => closeModal('info-modal'), 'pin-modal': () => closeModal('pin-modal'), 'teacher-modal': closeTeacherModal };
+    Object.entries(closers).forEach(([id, close]) => $(id).addEventListener('mousedown', e => { if (e.target === $(id)) close(); }));
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const id = Object.keys(closers).find(isOpen);
+      if (id) closers[id]();
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
-      baseHtmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      baseHtmlSnapshot = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; // 화면을 그리기 전 원본을 보관
+      drawFoxes();
+      updateSoundButton();
+      updateThemeButton();
       updateClock();
-      setInterval(updateClock, 1000 * 15);
-      updateSyncBadges();
+      setInterval(updateClock, 15000);
       renderAll();
-      syncFromSheet(true);
+      syncFromSheet();
+      // 켜 둔 태블릿으로 돌아왔을 때 1분이 지났으면 최신 목록을 다시 받음
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && Date.now() - lastSyncAt > 60000) syncFromSheet();
+      });
     });
   </script>
 </body>
